@@ -1,6 +1,6 @@
-import { Code, Coffee, Lightbulb } from 'lucide-react'
-import ClientAnimationWrapper from './ClientAnimationWrapper'
-import { personalInfo } from '@/lib/data'
+import { Code, Coffee, Lightbulb, Monitor, Rocket, Zap } from "lucide-react";
+import ClientAnimationWrapper from "./ClientAnimationWrapper";
+import { personalInfo } from "@/lib/data";
 
 export default function About() {
   return (
@@ -24,18 +24,10 @@ export default function About() {
               </p>
 
               <div className="flex space-x-4 pt-4">
-                <span className="text-2xl interactive-scale cursor-pointer hover:rotate-on-hover">
-                  💻
-                </span>
-                <span className="text-2xl interactive-scale cursor-pointer pulse-on-hover">
-                  ☕
-                </span>
-                <span className="text-2xl interactive-scale cursor-pointer animate-float">
-                  🚀
-                </span>
-                <span className="text-2xl interactive-scale cursor-pointer hover:rotate-on-hover">
-                  ⚡
-                </span>
+                <Monitor className="w-6 h-6 text-vintage-accent interactive-scale cursor-pointer hover:rotate-on-hover" />
+                <Coffee className="w-6 h-6 text-vintage-accent interactive-scale cursor-pointer pulse-on-hover" />
+                <Rocket className="w-6 h-6 text-vintage-accent interactive-scale cursor-pointer animate-float" />
+                <Zap className="w-6 h-6 text-vintage-accent interactive-scale cursor-pointer hover:rotate-on-hover" />
               </div>
             </div>
 

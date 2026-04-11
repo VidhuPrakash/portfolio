@@ -18,7 +18,7 @@ const projectIcons = [Code, Zap, Star, Rocket];
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState<"personal" | "company">(
-    "personal"
+    "personal",
   );
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
 
@@ -33,7 +33,7 @@ export default function Projects() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "-50px" }
+      { threshold: 0.1, rootMargin: "-50px" },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-in");
@@ -124,10 +124,16 @@ export default function Projects() {
                     className={`absolute top-4 left-4 px-2 py-1 text-xs font-mono font-bold interactive-scale ${
                       project.type === "personal"
                         ? "bg-vintage-accent text-white"
-                        : "bg-blue-500 text-white"
+                        : project.type === "Freelance"
+                          ? "bg-purple-500 text-white"
+                          : "bg-blue-500 text-white"
                     }`}
                   >
-                    {project.type === "personal" ? "PERSONAL" : "COMPANY"}
+                    {project.type === "personal"
+                      ? "PERSONAL"
+                      : project.type === "Freelance"
+                        ? "FREELANCE"
+                        : "COMPANY"}
                   </div>
 
                   {project.featured && (

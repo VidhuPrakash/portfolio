@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: "Vidhu Prakash T P",
   title: "Software Engineer",
-  subtitle: "Full Stack Developer",
+  subtitle: "Full Stack Developer || AI/RAG Engineer",
   description:
-    "Full Stack Developer specializing in building scalable, high performance web applications. Skilled in designing seamless user experiences and developing robust backend systems. Passionate about transforming ideas into innovative digital solutions with clean code and modern technologies.",
+    "Full-stack developer with 2+ years of experience designing, building, and deploying web applications across front-end and back-end. Hands-on with RAG-based AI features and agentic AI development, with a focus on shipping practical, production-ready solutions. Proficient in building performant, responsive, and AI-integrated applications, prioritizing clean architecture, maintainability, and real-world usability. Comfortable owning features end-to-end from initial design through production deployment.",
   location: "Kerala, India",
   email: "connect@vidhuprakash.dev",
   phone: "+91 7559887249",
@@ -14,12 +14,8 @@ export const personalInfo = {
     instagram: "https://www.instagram.com/vidhu.prakashhh",
     facebook: "https://www.facebook.com/vidhu.prakashhh/",
   },
-  aboutOne: `I'm a passionate full-stack developer with over 2+ years of experience creating 
-                innovative digital solutions. I specialize in modern web technologies and love 
-                building applications that solve real-world problems.`,
-  aboutTwo: `When I'm not coding, you'll find me exploring new technologies, contributing to 
-                open source projects, or enjoying a good cup of coffee while sketching out ideas 
-                for my next project.`,
+  aboutOne: `I'm a full-stack developer with 2+ years of experience designing, building, and deploying web applications. I'm hands-on with RAG-based AI features and agentic AI development, with a focus on shipping practical, production-ready solutions.`,
+  aboutTwo: `When I'm not working, I dig into AI products, explore new AI tools, and build my own AI-powered projects. I enjoy owning things end-to-end — from the initial idea all the way through to production deployment.`,
 };
 
 export const experiences = [
@@ -64,7 +60,7 @@ export const experiences = [
     title: "Software Development Trainee",
     company: "Techfriar Technologies",
     location: "Infopark Kochi, Kerala",
-    period: "Aug 2023 – Mar 2024",
+    period: "Aug 2023 – June 2024",
     description:
       "Focused on front-end optimization with responsive design, back-end bug fixes, and interactive feature development to improve engagement and reduce bounce rate.",
     achievements: [
@@ -80,13 +76,21 @@ export const experiences = [
 export const personalProjects = [
   {
     id: 1,
-    title: "SEOGLider-api",
-    subtitle: "SEO analysis API service",
+    title: "Clauva AI",
+    subtitle: "AI-Powered Legal Contract Analysis Platform",
     description:
-      "SEOGlide is a powerful and lightweight SEO analysis API service that provides various SEO-related insights such as metadata extraction, keyword analysis, page speed evaluation, Image Optimization Check, Heading Structure Analysis, Broken Link Check,",
-    tech: ["Node.js", "Express.js"],
-    github: ["https://github.com/VidhuPrakash/SEOGlider-api"],
-    live: "https://seoglider-api.onrender.com/api/seo/",
+      "Planned, built, and shipped an AI-powered legal contract analysis platform end-to-end (solo), deployed on AWS EC2 with Docker. Features a dual RAG pipeline: a Retrieve-Rerank-Generate flow for contract Q&A (bi-encoder fetch + CrossEncoder rerank + Llama 3.3 70B via Groq) and a semantic risk scanner cross-referencing clauses against 41 CUAD lawyer-labeled categories. Supports multilingual risk output in 7 languages via NLLB-200 on Hugging Face Inference API, with severity ratings (HIGH/MEDIUM/LOW) assigned deterministically. Enforces RBAC with an admin panel, per-contract Q&A history in Supabase with Row-Level Security, and a pluggable LLM provider system supporting Groq, Ollama, and Hugging Face.",
+    tech: [
+      "Next.js",
+      "FastAPI",
+      "ChromaDB",
+      "Groq",
+      "Supabase",
+      "Docker",
+      "AWS EC2",
+    ],
+    github: ["https://github.com/VidhuPrakash/clauva_ai"],
+    live: "https://clauva-ai.vidhuprakash.dev/",
     featured: true,
     type: "personal",
   },
@@ -100,7 +104,7 @@ export const personalProjects = [
     tech: ["Next.js", "PGLite", "Ant Design"],
     github: ["https://github.com/VidhuPrakash/Patient-care"],
     live: "https://patient-care-three.vercel.app/",
-    featured: true,
+    featured: false,
     type: "personal",
   },
   {
@@ -168,22 +172,54 @@ export const personalProjects = [
 export const companyProjects = [
   {
     id: 1,
-    title: "HRMS Platform",
-    subtitle: "HR Management and project management Platform",
+    title: "Project Manager SaaS",
+    subtitle: "Multi-Tenant B2B Project Management Platform",
     description:
-      "Manage your employees and projects effectively with HRMS platform. Streamline employee management, project tracking, and resource allocation to optimize your organization's operations and efficiency.",
+      "Architected a multi-tenant B2B SaaS platform supporting cross-organisation collaboration, built within a Turborepo monorepo with Next.js App Router and a Hono.js backend. Developed a hierarchical task system covering Projects, Key Activities, Tasks, and Sub-tasks, plus a Daily Timesheet module with full-day and half-day leave support, hours tracking, and manager approval workflows. Enforced five-tier RBAC (Owner, Admin, Manager, Employee, Vendor) with granular permission checks at the Hono.js middleware layer using better-auth, and applied SWR for optimistic UI updates.",
     tech: [
       "Next.js",
-      "TypeScript",
       "Hono.js",
-      "Drizzle ORM",
-      "Cloudflare Worker",
-      "Vercel",
+      "TypeScript",
+      "Turborepo",
+      "PostgreSQL",
+      "Better Auth",
+      "SWR",
     ],
     github: null,
-    live: null,
+    live: "https://pm.pbsprofile.com",
     featured: true,
     type: "company",
+  },
+  {
+    id: 5,
+    title: "LMS Platform",
+    subtitle: "Learning Management System",
+    description:
+      "Learning Management System platform for managing and delivering educational content, courses, and assessments.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Node.js"],
+    github: ["https://github.com/VidhuPrakash/LMS"],
+    live: null,
+    featured: true,
+    type: "Freelance",
+  },
+  {
+    id: 6,
+    title: "ERP Stock Management Tool",
+    subtitle: "Clothing Stock Management ERP",
+    description:
+      "A freelance ERP solution built to handle end-to-end clothing stock management. Enables tracking of inventory, stock movements, and product data with a clean and efficient interface tailored for retail clothing operations.",
+    tech: [
+      "React.js",
+      "Express.js",
+      "MongoDB",
+      "Node.js",
+      "AWS S3",
+      "Ant Design",
+    ],
+    github: null,
+    live: "https://erp.dukaandost.com/",
+    featured: true,
+    type: "Freelance",
   },
   {
     id: 2,
@@ -193,7 +229,7 @@ export const companyProjects = [
       "The pilot program successfully automated the entire company formation process. It reduced the time and cost of company formation by 80% and improved compliance by 50%.",
     tech: ["Laravel", "Next.js", "React", "MySQL"],
     github: null,
-    live: null,
+    live: "https://oneview.ae/",
     featured: true,
     type: "company",
   },
@@ -227,7 +263,7 @@ export const companyProjects = [
     image: "/wealth-management.png",
     tech: ["MongoDB", "Express.js", "React", "Node.js"],
     github: null,
-    live: null,
+    live: "https://danti.io/",
     featured: false,
     type: "company",
   },
@@ -288,6 +324,7 @@ export const skillCategories = [
       "CloudeFlare worker",
       "Vercel",
       "AWS S3",
+      "AWS EC2",
       "Docker",
       "Husky",
       "TurboRepo",
@@ -305,6 +342,10 @@ export const skillCategories = [
     ],
   },
   {
+    title: "AI / ML",
+    skills: ["RAG", "QLoRA", "AI Agents"],
+  },
+  {
     title: "Productivity Tools",
     skills: [
       "Jira",
@@ -316,6 +357,10 @@ export const skillCategories = [
       "Eraser.io",
       "Keka",
       "Desklog",
+      "Agentic Development",
+      "GitHub Copilot",
+      "Claude Code",
+      "Cursor",
     ],
   },
 ];
@@ -516,6 +561,27 @@ export const education = [
   },
 ];
 export const certificates = [
+  {
+    id: 3,
+    title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
+    issuer: "Udemy",
+    issueDate: "Mar 2026",
+    certificateId: "UC-ec2d0b7f-2edd-4ed5-bbcb-6ae72efd2c48",
+    expiryDate: null,
+    iframeLink:
+      "https://udemy-certificate.s3.amazonaws.com/image/UC-ec2d0b7f-2edd-4ed5-bbcb-6ae72efd2c48.jpg",
+    verificationLink:
+      "https://www.udemy.com/certificate/UC-ec2d0b7f-2edd-4ed5-bbcb-6ae72efd2c48/",
+    description:
+      "Transformer architectures, fine-tuning, prompt engineering, RAG pipelines, and deploying LLM applications in production. Skills directly applied in Clauva AI.",
+    skills: [
+      "LLM Engineering",
+      "RAG",
+      "QLoRA",
+      "AI Agents",
+      "Prompt Engineering",
+    ],
+  },
   {
     id: 1,
     title: "HackerRank Certified Software Engineer",

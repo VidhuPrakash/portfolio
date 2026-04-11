@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Code, Database, Palette, Wrench } from "lucide-react";
+import { Brain, Code, Database, Palette, Wrench } from "lucide-react";
 import { skillCategories, stats, skillsWithIcons } from "@/lib/data";
 import Image from "next/image";
 
@@ -36,7 +36,7 @@ export default function Skills() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "-50px" }
+      { threshold: 0.1, rootMargin: "-50px" },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-in");
@@ -50,6 +50,7 @@ export default function Skills() {
     Backend: Database,
     "Productivity Tools": Palette,
     Tools: Wrench,
+    "AI / ML": Brain,
   };
 
   return (
