@@ -21,7 +21,8 @@
     --vintage-muted: #666666;
     --vintage-accent: #ff4757;
     --vintage-border: #222222;
-    --page-bg: radial-gradient(
+    --page-bg:
+      radial-gradient(
         ellipse 80% 60% at 50% 0%,
         rgba(255, 0, 0, 0.057),
         transparent 70%
@@ -30,7 +31,8 @@
   }
 
   [data-theme="light"] {
-    --page-bg: radial-gradient(
+    --page-bg:
+      radial-gradient(
         ellipse 80% 60% at 50% 0%,
         rgba(176, 141, 87, 0.16),
         transparent 70%
@@ -91,7 +93,9 @@
   .fade-in {
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
   }
 
   .fade-in.visible {
@@ -214,7 +218,9 @@
   }
 
   .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .hover-lift:hover {
@@ -414,8 +420,17 @@
 
 /* ── timeline glow pulse ── */
 @keyframes timelineGlow {
-  0%, 100% { box-shadow: 0 0 6px var(--vintage-accent), 0 0 14px rgba(255,71,87,0.3); }
-  50%       { box-shadow: 0 0 12px var(--vintage-accent), 0 0 28px rgba(255,71,87,0.55); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 6px var(--vintage-accent),
+      0 0 14px rgba(255, 71, 87, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 12px var(--vintage-accent),
+      0 0 28px rgba(255, 71, 87, 0.55);
+  }
 }
 
 .timeline-dot-glow {
@@ -426,4 +441,3 @@
 .perspective-800 {
   perspective: 800px;
 }
-

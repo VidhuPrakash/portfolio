@@ -87,8 +87,7 @@ function OrbitScene({
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
     groupRef.current.rotation.y += 0.003;
-    groupRef.current.rotation.x =
-      Math.sin(clock.elapsedTime * 0.4) * 0.08;
+    groupRef.current.rotation.x = Math.sin(clock.elapsedTime * 0.4) * 0.08;
   });
 
   const positions = useMemo<[number, number, number][]>(() => {

@@ -25,7 +25,7 @@ export default function Certificates() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "-50px" }
+      { threshold: 0.1, rootMargin: "-50px" },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-in");
@@ -92,11 +92,12 @@ export default function Certificates() {
                 {cert.expiryDate && (
                   <div
                     className={`absolute top-4 right-4 px-2 py-1 text-xs font-mono font-bold flex items-center space-x-1 ${
-                      cert?.expiryDate && new Date(cert?.expiryDate) > new Date()
+                      cert?.expiryDate &&
+                      new Date(cert?.expiryDate) > new Date()
                         ? "bg-green-500 text-white"
                         : cert.expiryDate
-                        ? "bg-yellow-500 text-black"
-                        : "bg-blue-500 text-white"
+                          ? "bg-yellow-500 text-black"
+                          : "bg-blue-500 text-white"
                     }`}
                   >
                     <CheckCircle className="w-3 h-3" />
@@ -104,8 +105,8 @@ export default function Certificates() {
                       {cert.expiryDate && new Date(cert.expiryDate) > new Date()
                         ? "ACTIVE"
                         : cert.expiryDate
-                        ? "EXPIRED"
-                        : "LIFETIME"}
+                          ? "EXPIRED"
+                          : "LIFETIME"}
                     </span>
                   </div>
                 )}

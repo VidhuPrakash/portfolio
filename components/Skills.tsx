@@ -7,7 +7,9 @@ import { skillCategories, stats, skillsWithIcons } from "@/lib/data";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
-const SkillsOrbit = dynamic(() => import("./three/SkillsOrbit"), { ssr: false });
+const SkillsOrbit = dynamic(() => import("./three/SkillsOrbit"), {
+  ssr: false,
+});
 
 export default function Skills() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -179,7 +181,12 @@ export default function Skills() {
             >
               <div
                 className="text-3xl md:text-5xl font-bold font-mono mb-2 pulse-on-hover"
-                style={{ color: index % 2 === 0 ? "var(--vintage-accent)" : "var(--vintage-secondary)" }}
+                style={{
+                  color:
+                    index % 2 === 0
+                      ? "var(--vintage-accent)"
+                      : "var(--vintage-secondary)",
+                }}
               >
                 {stat.number}
               </div>

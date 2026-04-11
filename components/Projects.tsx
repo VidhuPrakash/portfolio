@@ -128,125 +128,130 @@ export default function Projects() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true, margin: "-100px" }}
               >
-              <TiltCard>
-              <div
-                className="rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift glow-effect fade-in relative overflow-hidden"
-                style={{ transitionDelay: `${index * 150}ms` }}
-                onMouseEnter={() => setHoveredProject(project.id)}
-                onMouseLeave={() => setHoveredProject(null)}
-              >
-                {/* Inner edge glow on hover */}
-                <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-[1]" style={{ boxShadow: "inset 0 0 20px rgba(255,71,87,0.15)" }} />
-                <div className="relative h-48 bg-gradient-to-br from-vintage-accent/20 to-vintage-accent/5 flex items-center justify-center overflow-hidden">
-                  <IconComponent
-                    className={`w-24 h-24 text-vintage-accent transition-all duration-500 ${
-                      hoveredProject === project.id
-                        ? "scale-125 rotate-on-hover"
-                        : "animate-float"
-                    }`}
-                  />
-
-                  <div className="absolute inset-0">
-                    {[...Array(8)].map((_, i) => (
-                      <div
-                        key={i}
-                        className={`absolute w-2 h-2 bg-vintage-accent/30 rounded-full transition-all duration-300 ${
+                <TiltCard>
+                  <div
+                    className="rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift glow-effect fade-in relative overflow-hidden"
+                    style={{ transitionDelay: `${index * 150}ms` }}
+                    onMouseEnter={() => setHoveredProject(project.id)}
+                    onMouseLeave={() => setHoveredProject(null)}
+                  >
+                    {/* Inner edge glow on hover */}
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-[1]"
+                      style={{
+                        boxShadow: "inset 0 0 20px rgba(255,71,87,0.15)",
+                      }}
+                    />
+                    <div className="relative h-48 bg-gradient-to-br from-vintage-accent/20 to-vintage-accent/5 flex items-center justify-center overflow-hidden">
+                      <IconComponent
+                        className={`w-24 h-24 text-vintage-accent transition-all duration-500 ${
                           hoveredProject === project.id
-                            ? "animate-bounce-slow"
+                            ? "scale-125 rotate-on-hover"
                             : "animate-float"
                         }`}
-                        style={{
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
-                          animationDelay: `${i * 0.2}s`,
-                          animationDuration: `${2 + Math.random() * 2}s`,
-                        }}
                       />
-                    ))}
-                  </div>
 
-                  <div
-                    className={`absolute top-4 left-4 px-2 py-1 rounded text-xs font-mono font-bold interactive-scale ${
-                      project.type === "personal"
-                        ? "bg-vintage-accent text-white"
-                        : project.type === "Freelance"
-                          ? "bg-purple-500 text-white"
-                          : "bg-blue-500 text-white"
-                    }`}
-                  >
-                    {project.type === "personal"
-                      ? "PERSONAL"
-                      : project.type === "Freelance"
-                        ? "FREELANCE"
-                        : "COMPANY"}
-                  </div>
+                      <div className="absolute inset-0">
+                        {[...Array(8)].map((_, i) => (
+                          <div
+                            key={i}
+                            className={`absolute w-2 h-2 bg-vintage-accent/30 rounded-full transition-all duration-300 ${
+                              hoveredProject === project.id
+                                ? "animate-bounce-slow"
+                                : "animate-float"
+                            }`}
+                            style={{
+                              left: `${Math.random() * 100}%`,
+                              top: `${Math.random() * 100}%`,
+                              animationDelay: `${i * 0.2}s`,
+                              animationDuration: `${2 + Math.random() * 2}s`,
+                            }}
+                          />
+                        ))}
+                      </div>
 
-                  {project.featured && (
-                    <div className="absolute top-4 right-4 rounded bg-yellow-500 text-black px-2 py-1 text-xs font-mono font-bold pulse-on-hover">
-                      FEATURED
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-6">
-                  <div className="mb-4">
-                    <p className="text-vintage-accent font-mono text-sm mb-1">
-                      {project.subtitle}
-                    </p>
-                    <h3 className="text-xl font-bold text-vintage-text font-mono mb-2 hover:text-vintage-accent transition-colors">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-vintage-muted mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech, techIndex) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 rounded bg-vintage-accent/10 border border-vintage-accent/20 text-vintage-accent text-xs font-mono hover:bg-vintage-accent/20 transition-all duration-300 interactive-scale cursor-pointer"
-                        style={{ transitionDelay: `${techIndex * 50}ms` }}
+                      <div
+                        className={`absolute top-4 left-4 px-2 py-1 rounded text-xs font-mono font-bold interactive-scale ${
+                          project.type === "personal"
+                            ? "bg-vintage-accent text-white"
+                            : project.type === "Freelance"
+                              ? "bg-purple-500 text-white"
+                              : "bg-blue-500 text-white"
+                        }`}
                       >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                        {project.type === "personal"
+                          ? "PERSONAL"
+                          : project.type === "Freelance"
+                            ? "FREELANCE"
+                            : "COMPANY"}
+                      </div>
 
-                  <div className="flex space-x-4">
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        className="flex items-center space-x-2 text-vintage-muted hover:text-vintage-accent transition-all duration-300 interactive-scale"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span className="font-mono text-sm">Live</span>
-                      </a>
-                    )}
-                    {Array.isArray(project.github) &&
-                      project.github.length > 0 && (
-                        <div className="flex items-center gap-3">
-                          {project.github.map((url, i) => (
-                            <a
-                              key={url || i}
-                              href={url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center space-x-2 text-vintage-muted hover:text-vintage-accent transition-all duration-300 interactive-scale"
-                            >
-                              <Github className="w-4 h-4" />
-                              <span className="font-mono text-sm">
-                                Repo{i > 0 ? ` ${i + 1}` : ""}
-                              </span>
-                            </a>
-                          ))}
+                      {project.featured && (
+                        <div className="absolute top-4 right-4 rounded bg-yellow-500 text-black px-2 py-1 text-xs font-mono font-bold pulse-on-hover">
+                          FEATURED
                         </div>
                       )}
+                    </div>
+
+                    <div className="p-6">
+                      <div className="mb-4">
+                        <p className="text-vintage-accent font-mono text-sm mb-1">
+                          {project.subtitle}
+                        </p>
+                        <h3 className="text-xl font-bold text-vintage-text font-mono mb-2 hover:text-vintage-accent transition-colors">
+                          {project.title}
+                        </h3>
+                      </div>
+
+                      <p className="text-vintage-muted mb-4 leading-relaxed">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {project.tech.map((tech, techIndex) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-1 rounded bg-vintage-accent/10 border border-vintage-accent/20 text-vintage-accent text-xs font-mono hover:bg-vintage-accent/20 transition-all duration-300 interactive-scale cursor-pointer"
+                            style={{ transitionDelay: `${techIndex * 50}ms` }}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex space-x-4">
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            className="flex items-center space-x-2 text-vintage-muted hover:text-vintage-accent transition-all duration-300 interactive-scale"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                            <span className="font-mono text-sm">Live</span>
+                          </a>
+                        )}
+                        {Array.isArray(project.github) &&
+                          project.github.length > 0 && (
+                            <div className="flex items-center gap-3">
+                              {project.github.map((url, i) => (
+                                <a
+                                  key={url || i}
+                                  href={url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center space-x-2 text-vintage-muted hover:text-vintage-accent transition-all duration-300 interactive-scale"
+                                >
+                                  <Github className="w-4 h-4" />
+                                  <span className="font-mono text-sm">
+                                    Repo{i > 0 ? ` ${i + 1}` : ""}
+                                  </span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              </TiltCard>
+                </TiltCard>
               </motion.div>
             );
           })}

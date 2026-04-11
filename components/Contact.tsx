@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { personalInfo } from "@/lib/data";
-import emailjs from "emailjs-com"; 
+import emailjs from "emailjs-com";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,7 +25,7 @@ export default function Contact() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "-50px" }
+      { threshold: 0.1, rootMargin: "-50px" },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-in");
@@ -46,7 +46,7 @@ export default function Contact() {
           email: formData.email,
           message: formData.message,
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY as string
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY as string,
       );
 
       if (res.status === 200) {
@@ -60,7 +60,7 @@ export default function Contact() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({
       ...formData,

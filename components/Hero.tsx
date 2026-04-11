@@ -100,7 +100,6 @@ export default function Hero() {
 
             <div className="scan-lines" />
           </div>
-
         </div>
 
         <div className="space-y-4">
@@ -127,7 +126,10 @@ export default function Hero() {
               <span className="animate-pulse text-vintage-accent">_</span>
             </p>
 
-            <div className="absolute right-0 top-0 w-1 h-8 animate-pulse opacity-75" style={{ backgroundColor: "var(--vintage-accent)" }} />
+            <div
+              className="absolute right-0 top-0 w-1 h-8 animate-pulse opacity-75"
+              style={{ backgroundColor: "var(--vintage-accent)" }}
+            />
           </div>
         </div>
 
