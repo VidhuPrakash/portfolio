@@ -52,7 +52,7 @@ export default function Certificates() {
           {certificates.map((cert, index) => (
             <div
               key={cert.id}
-              className="bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift interactive-scale glow-effect fade-in"
+              className="rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift interactive-scale glow-effect fade-in"
               style={{ transitionDelay: `${index * 150}ms` }}
             >
               <div className="relative h-48 bg-gradient-to-br from-vintage-accent/20 to-vintage-accent/5 flex items-center justify-center overflow-hidden">

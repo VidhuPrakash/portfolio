@@ -92,21 +92,21 @@ export default function Contact() {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center space-x-4 p-4 bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
+              <div className="flex items-center space-x-4 p-4 rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
                 <Mail className="w-5 h-5 text-vintage-accent" />
                 <span className="text-vintage-text font-mono">
                   {personalInfo.email}
                 </span>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
+              <div className="flex items-center space-x-4 p-4 rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
                 <Phone className="w-5 h-5 text-vintage-accent" />
                 <span className="text-vintage-text font-mono">
                   {personalInfo.phone}
                 </span>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
+              <div className="flex items-center space-x-4 p-4 rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-colors">
                 <MapPin className="w-5 h-5 text-vintage-accent" />
                 <span className="text-vintage-text font-mono">
                   {personalInfo.location}
@@ -123,7 +123,7 @@ export default function Contact() {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono transition-colors"
+                className="w-full px-4 py-3 rounded-lg bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono transition-colors"
                 required
               />
             </div>
@@ -135,7 +135,7 @@ export default function Contact() {
                 placeholder="Your Email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono transition-colors"
+                className="w-full px-4 py-3 rounded-lg bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono transition-colors"
                 required
               />
             </div>
@@ -147,14 +147,14 @@ export default function Contact() {
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono resize-none transition-colors"
+                className="w-full px-4 py-3 rounded-lg bg-vintage-card border border-vintage-border focus:border-vintage-accent focus:outline-none text-vintage-text placeholder-vintage-muted font-mono resize-none transition-colors"
                 required
               />
             </div>
 
             <button
               type="submit"
-              className="w-full px-6 py-3 bg-vintage-accent text-vintage-bg font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 hover:scale-105 flex items-center justify-center space-x-2"
+              className="w-full px-6 py-3 rounded-lg bg-vintage-accent text-vintage-bg font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 hover:scale-105 flex items-center justify-center space-x-2"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? "Sending..." : "Send Message"}</span>

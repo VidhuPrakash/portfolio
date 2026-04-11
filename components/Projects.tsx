@@ -12,6 +12,42 @@ import {
   Rocket,
 } from "lucide-react";
 import { personalProjects, companyProjects } from "@/lib/data";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+
+function TiltCard({ children }: { children: React.ReactNode }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rawRotateX = useTransform(y, [-0.5, 0.5], [12, -12]);
+  const rawRotateY = useTransform(x, [-0.5, 0.5], [-12, 12]);
+
+  const rotateX = useSpring(rawRotateX, { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 200, damping: 20 });
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  return (
+    <div style={{ perspective: "1000px" }}>
+      <motion.div
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative group-tilt"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
 
 const projectIcons = [Code, Zap, Star, Rocket];
 
@@ -57,7 +93,7 @@ export default function Projects() {
           <div className="flex justify-center space-x-4 mb-8">
             <button
               onClick={() => setActiveTab("personal")}
-              className={`flex items-center space-x-2 px-6 py-3 font-mono font-semibold transition-all duration-300 interactive-scale glow-effect ${
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-mono font-semibold transition-all duration-300 interactive-scale glow-effect ${
                 activeTab === "personal"
                   ? "bg-vintage-accent text-white"
                   : "border-2 border-vintage-accent text-vintage-accent hover:bg-vintage-accent hover:text-white"
@@ -69,7 +105,7 @@ export default function Projects() {
 
             <button
               onClick={() => setActiveTab("company")}
-              className={`flex items-center space-x-2 px-6 py-3 font-mono font-semibold transition-all duration-300 interactive-scale glow-effect ${
+              className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-mono font-semibold transition-all duration-300 interactive-scale glow-effect ${
                 activeTab === "company"
                   ? "bg-vintage-accent text-white"
                   : "border-2 border-vintage-accent text-vintage-accent hover:bg-vintage-accent hover:text-white"
@@ -85,13 +121,22 @@ export default function Projects() {
           {currentProjects.map((project, index) => {
             const IconComponent = projectIcons[index % projectIcons.length];
             return (
-              <div
+              <motion.div
                 key={project.id}
-                className="bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift interactive-scale glow-effect fade-in"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true, margin: "-100px" }}
+              >
+              <TiltCard>
+              <div
+                className="rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 group hover-lift glow-effect fade-in relative overflow-hidden"
                 style={{ transitionDelay: `${index * 150}ms` }}
                 onMouseEnter={() => setHoveredProject(project.id)}
                 onMouseLeave={() => setHoveredProject(null)}
               >
+                {/* Inner edge glow on hover */}
+                <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-[1]" style={{ boxShadow: "inset 0 0 20px rgba(255,71,87,0.15)" }} />
                 <div className="relative h-48 bg-gradient-to-br from-vintage-accent/20 to-vintage-accent/5 flex items-center justify-center overflow-hidden">
                   <IconComponent
                     className={`w-24 h-24 text-vintage-accent transition-all duration-500 ${
@@ -121,7 +166,7 @@ export default function Projects() {
                   </div>
 
                   <div
-                    className={`absolute top-4 left-4 px-2 py-1 text-xs font-mono font-bold interactive-scale ${
+                    className={`absolute top-4 left-4 px-2 py-1 rounded text-xs font-mono font-bold interactive-scale ${
                       project.type === "personal"
                         ? "bg-vintage-accent text-white"
                         : project.type === "Freelance"
@@ -137,7 +182,7 @@ export default function Projects() {
                   </div>
 
                   {project.featured && (
-                    <div className="absolute top-4 right-4 bg-yellow-500 text-black px-2 py-1 text-xs font-mono font-bold pulse-on-hover">
+                    <div className="absolute top-4 right-4 rounded bg-yellow-500 text-black px-2 py-1 text-xs font-mono font-bold pulse-on-hover">
                       FEATURED
                     </div>
                   )}
@@ -161,7 +206,7 @@ export default function Projects() {
                     {project.tech.map((tech, techIndex) => (
                       <span
                         key={tech}
-                        className="px-2 py-1 bg-vintage-accent/10 border border-vintage-accent/20 text-vintage-accent text-xs font-mono hover:bg-vintage-accent/20 transition-all duration-300 interactive-scale cursor-pointer"
+                        className="px-2 py-1 rounded bg-vintage-accent/10 border border-vintage-accent/20 text-vintage-accent text-xs font-mono hover:bg-vintage-accent/20 transition-all duration-300 interactive-scale cursor-pointer"
                         style={{ transitionDelay: `${techIndex * 50}ms` }}
                       >
                         {tech}
@@ -201,6 +246,8 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
+              </TiltCard>
+              </motion.div>
             );
           })}
         </div>

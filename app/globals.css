@@ -392,3 +392,38 @@
     opacity: 0.6;
   }
 }
+
+/* ── background utilities used by RetroBackground ── */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(var(--vintage-accent) 1px, transparent 1px),
+    linear-gradient(to right, var(--vintage-accent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.06;
+}
+
+.bg-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    var(--vintage-accent) 3px,
+    var(--vintage-accent) 4px
+  );
+}
+
+/* ── timeline glow pulse ── */
+@keyframes timelineGlow {
+  0%, 100% { box-shadow: 0 0 6px var(--vintage-accent), 0 0 14px rgba(255,71,87,0.3); }
+  50%       { box-shadow: 0 0 12px var(--vintage-accent), 0 0 28px rgba(255,71,87,0.55); }
+}
+
+.timeline-dot-glow {
+  animation: timelineGlow 2.4s ease-in-out infinite;
+}
+
+/* ── 3D perspective helper ── */
+.perspective-800 {
+  perspective: 800px;
+}
+

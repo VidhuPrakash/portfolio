@@ -1,13 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { Brain, Code, Database, Palette, Wrench } from "lucide-react";
 import { skillCategories, stats, skillsWithIcons } from "@/lib/data";
 import Image from "next/image";
+import { useTheme } from "next-themes";
+
+const SkillsOrbit = dynamic(() => import("./three/SkillsOrbit"), { ssr: false });
 
 export default function Skills() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const { resolvedTheme } = useTheme();
+  const [isDark, setIsDark] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    setIsDark(resolvedTheme !== "light");
+  }, [resolvedTheme]);
+
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
@@ -62,10 +80,27 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16 fade-in">
           <h2 className="text-3xl md:text-5xl font-bold font-mono text-vintage-text mb-4">
-            Skills & Tools
+            Skills &amp; Tools
           </h2>
           <div className="w-20 h-1 bg-vintage-accent mx-auto" />
         </div>
+
+        {isDesktop && (
+          <div className="relative mb-12 fade-in" style={{ height: "480px" }}>
+            <Suspense
+              fallback={
+                <div className="w-full h-full flex items-center justify-center text-vintage-muted font-mono">
+                  Loading 3D scene…
+                </div>
+              }
+            >
+              <SkillsOrbit
+                skills={skillsWithIcons.map((s) => s.name)}
+                isDark={isDark}
+              />
+            </Suspense>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {skillCategories.map((category, index) => {
@@ -73,13 +108,16 @@ export default function Skills() {
             return (
               <div
                 key={category.title}
-                className="bg-vintage-card border border-vintage-border p-6 hover:border-vintage-accent transition-all duration-300 hover-lift interactive-scale glow-effect fade-in"
+                className="rounded-lg bg-vintage-card border border-vintage-border p-6 hover:border-vintage-accent transition-all duration-300 hover-lift interactive-scale glow-effect fade-in"
                 style={{
                   transitionDelay: `${index * 100}ms`,
                 }}
               >
                 <h3 className="text-lg font-bold text-vintage-text font-mono mb-4 flex items-center">
-                  <IconComponent className="w-5 h-5 mr-2 text-vintage-accent rotate-on-hover" />
+                  <IconComponent
+                    className="w-5 h-5 mr-2 rotate-on-hover"
+                    style={{ color: "var(--vintage-accent)" }}
+                  />
                   {category.title}
                 </h3>
                 <div className="space-y-2">
@@ -108,7 +146,7 @@ export default function Skills() {
                 {skillsWithIcons.map((skill, index) => (
                   <div
                     key={`${setIndex}-${index}`}
-                    className="flex-shrink-0 px-6 py-4 bg-vintage-card border border-vintage-border whitespace-nowrap hover:border-vintage-accent transition-all duration-300 interactive-scale glow-effect group cursor-pointer"
+                    className="flex-shrink-0 px-6 py-4 rounded-lg bg-vintage-card border border-vintage-border whitespace-nowrap hover:border-vintage-accent transition-all duration-300 interactive-scale glow-effect group cursor-pointer"
                   >
                     <div className="flex items-center space-x-4">
                       <div className="relative">
@@ -139,7 +177,10 @@ export default function Skills() {
               className="text-center fade-in hover-lift interactive-scale cursor-pointer"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="text-3xl md:text-5xl font-bold text-vintage-accent font-mono mb-2 pulse-on-hover">
+              <div
+                className="text-3xl md:text-5xl font-bold font-mono mb-2 pulse-on-hover"
+                style={{ color: index % 2 === 0 ? "var(--vintage-accent)" : "var(--vintage-secondary)" }}
+              >
                 {stat.number}
               </div>
               <div className="text-vintage-muted font-mono text-sm">

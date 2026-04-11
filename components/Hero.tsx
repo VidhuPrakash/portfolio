@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
+import dynamic from "next/dynamic";
 import {
   ChevronDown,
   Linkedin,
@@ -10,10 +11,20 @@ import {
 } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import Image from "next/image";
+import { useTheme } from "next-themes";
+
+const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 
 export default function Hero() {
   const [text, setText] = useState("");
   const [showGlitch, setShowGlitch] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    setIsDark(resolvedTheme !== "light");
+  }, [resolvedTheme]);
+
   useEffect(() => {
     let i = 0;
     const timer = setInterval(() => {
@@ -43,34 +54,14 @@ export default function Hero() {
     <section className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
       <div className="absolute inset-0 opacity-10"></div>
 
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute animate-float opacity-10"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${8 + Math.random() * 4}s`,
-              transform: `rotate(${Math.random() * 360}deg)`,
-            }}
-          >
-            <div
-              className={`w-${2 + Math.floor(Math.random() * 4)} h-${
-                2 + Math.floor(Math.random() * 4)
-              } bg-vintage-accent/20 ${
-                Math.random() > 0.5 ? "rounded-full" : ""
-              }`}
-            />
-          </div>
-        ))}
-      </div>
+      <Suspense fallback={null}>
+        <HeroScene isDark={isDark} />
+      </Suspense>
 
       <div className="max-w-4xl mx-auto text-center space-y-12 relative z-10">
         <div className="relative mx-auto w-48 h-48 mb-8">
           <div
-            className="absolute inset-0 rounded-full border-2 border-vintage-accent/30 animate-spin"
+            className="absolute inset-0 rounded-full border-2 border-vintage-accent/40 animate-spin"
             style={{ animationDuration: "20s" }}
           />
           <div
@@ -110,18 +101,6 @@ export default function Hero() {
             <div className="scan-lines" />
           </div>
 
-          {[...Array(8)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-vintage-accent/50 rounded-full animate-float"
-              style={{
-                left: `${20 + Math.random() * 60}%`,
-                top: `${20 + Math.random() * 60}%`,
-                animationDelay: `${i * 0.5}s`,
-                animationDuration: `${3 + Math.random() * 2}s`,
-              }}
-            />
-          ))}
         </div>
 
         <div className="space-y-4">
@@ -143,12 +122,12 @@ export default function Hero() {
           </h1>
 
           <div className="h-8 relative">
-            <p className="text-xl md:text-2xl text-vintage-accent font-mono">
+            <p className="text-xl md:text-2xl font-mono text-vintage-accent">
               {text}
               <span className="animate-pulse text-vintage-accent">_</span>
             </p>
 
-            <div className="absolute right-0 top-0 w-1 h-8 bg-vintage-accent animate-pulse opacity-75" />
+            <div className="absolute right-0 top-0 w-1 h-8 animate-pulse opacity-75" style={{ backgroundColor: "var(--vintage-accent)" }} />
           </div>
         </div>
 
@@ -172,7 +151,7 @@ export default function Hero() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 interactive-scale glow-effect group relative overflow-hidden"
+              className="p-3 rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 interactive-scale glow-effect group relative overflow-hidden"
               style={{ animationDelay: delay }}
             >
               <Icon className="w-6 h-6 text-vintage-muted group-hover:text-vintage-accent transition-colors relative z-10" />
@@ -183,7 +162,7 @@ export default function Hero() {
         </div>
 
         <p
-          className="text-lg md:text-xl text-vintage-muted max-w-2xl mx-auto leading-relaxed opacity-0 animate-fade-in-up"
+          className="text-lg md:text-xl text-vintage-muted hover:text-white transition-colors duration-300 max-w-2xl mx-auto leading-relaxed opacity-0 animate-fade-in-up"
           style={{ animationDelay: "1s", animationFillMode: "forwards" }}
         >
           {personalInfo.description}
@@ -192,7 +171,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={() => scrollToSection("projects")}
-            className="px-8 py-3 bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
+            className="px-8 py-3 rounded-lg bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
             style={{ animationDelay: "1.2s", animationFillMode: "forwards" }}
           >
             <span className="relative z-10">View Projects</span>
@@ -201,8 +180,11 @@ export default function Hero() {
 
           <button
             onClick={() => scrollToSection("contact")}
-            className="px-8 py-3 border-2 border-vintage-accent text-vintage-accent font-mono font-semibold hover:bg-vintage-accent hover:text-white transition-all duration-300 interactive-scale glow-effect opacity-0 animate-fade-in-up"
-            style={{ animationDelay: "1.4s", animationFillMode: "forwards" }}
+            className="px-8 py-3 rounded-lg border-2 border-vintage-accent font-mono font-semibold text-vintage-accent transition-all duration-300 interactive-scale opacity-0 animate-fade-in-up hover:bg-vintage-accent hover:text-white"
+            style={{
+              animationDelay: "1.4s",
+              animationFillMode: "forwards",
+            }}
           >
             Contact Me
           </button>
@@ -210,7 +192,7 @@ export default function Hero() {
           <a
             href={process.env.NEXT_PUBLIC_RESUME_LINK as string}
             download
-            className="px-5 py-4 bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
+            className="px-5 py-4 rounded-lg bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
             style={{ animationDelay: "1.6s", animationFillMode: "forwards" }}
           >
             <span className="relative z-10">Download Resume</span>
@@ -239,6 +221,7 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Accent (red) corner brackets — top */}
       <div
         className="absolute top-10 left-10 w-20 h-20 border-l-2 border-t-2 border-vintage-accent/30 opacity-0 animate-fade-in"
         style={{ animationDelay: "2.2s", animationFillMode: "forwards" }}
@@ -247,6 +230,7 @@ export default function Hero() {
         className="absolute top-10 right-10 w-20 h-20 border-r-2 border-t-2 border-vintage-accent/30 opacity-0 animate-fade-in"
         style={{ animationDelay: "2.4s", animationFillMode: "forwards" }}
       />
+      {/* Secondary (cyan) corner brackets — bottom */}
       <div
         className="absolute bottom-10 left-10 w-20 h-20 border-l-2 border-b-2 border-vintage-accent/30 opacity-0 animate-fade-in"
         style={{ animationDelay: "2.6s", animationFillMode: "forwards" }}
