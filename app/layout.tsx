@@ -15,11 +15,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vidhuprakash.dev"),
   title:
     "Vidhu Prakash T P - Full Stack Developer | Freelancer | Software Development Engineer",
   description:
-    "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies. Creating innovative digital solutions with clean code and creative design.",
+    "Experienced Full Stack Developer based in Kerala, India, specializing in React, Next.js, Node.js, and modern web technologies. Creating innovative digital solutions with clean code and creative design.",
   keywords: [
+    "full stack developer kerala",
+    "web developer kerala",
+    "freelance developer kerala",
     "full stack developer",
     "web development",
     "React developer",
@@ -56,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Vidhu Prakash Portfolio",
     images: [
       {
-        url: "/profile-image.png",
+        url: "/profile-image.jpg",
         width: 1200,
         height: 630,
         alt: "Vidhu Prakash T P - Full Stack Developer",
@@ -68,7 +72,7 @@ export const metadata: Metadata = {
     title: "Vidhu Prakash T P - Full Stack Developer",
     description:
       "Experienced Full Stack Developer creating innovative digital solutions with modern web technologies.",
-    images: ["/profile-image.png"],
+    images: ["/profile-image.jpg"],
   },
   alternates: {
     canonical: "https://www.vidhuprakash.dev",
@@ -83,10 +87,32 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#ff6b6b" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Vidhu Prakash T P",
+              jobTitle: "Software Engineer",
+              url: "https://www.vidhuprakash.dev",
+              image: "https://www.vidhuprakash.dev/profile-image.jpg",
+              address: {
+                "@type": "PostalAddress",
+                addressRegion: "Kerala",
+                addressCountry: "IN",
+              },
+              sameAs: [
+                "https://linkedin.com/in/fullstackdev-vidhuprakashtp",
+                "https://github.com/VidhuPrakash",
+                "https://www.instagram.com/vidhu.prakashhh",
+                "https://www.facebook.com/vidhu.prakashhh/",
+              ],
+            }),
+          }}
+        />
       </head>
       <body>
         <Analytics />

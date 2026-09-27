@@ -8,6 +8,7 @@ import {
   Github,
   Instagram,
   Facebook,
+  MapPin,
 } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import Image from "next/image";
@@ -131,6 +132,11 @@ export default function Hero() {
               style={{ backgroundColor: "var(--vintage-accent)" }}
             />
           </div>
+
+          <p className="flex items-center justify-center gap-1.5 text-sm text-vintage-muted font-mono">
+            <MapPin className="w-4 h-4" />
+            {personalInfo.location}
+          </p>
         </div>
 
         <div className="flex justify-center space-x-6">
