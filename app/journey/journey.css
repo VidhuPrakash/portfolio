@@ -1,0 +1,122 @@
+/* A film runs in the dark, whatever the site theme is. */
+html:has(.journey) { --bg: #100e0d; --card: #1c1917; --fg: #f3ede3; --muted: #a39a90; --line: #332c27; --accent: #ff6a13; --name: #7a2b10; color-scheme: dark; }
+
+.journey { --bar: clamp(3rem, 8svh, 4.5rem); }
+.journey ol { list-style: none; margin: 0; padding: 0; }
+
+/* Letterbox */
+.journey .bar { position: fixed; left: 0; right: 0; z-index: 20; display: flex; align-items: center; height: var(--bar); padding-inline: var(--gap); background: #000; font-size: 0.875rem; color: var(--muted); }
+.journey .bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
+.journey .bar a:hover, .journey .bar a[aria-current] { color: var(--fg); }
+/* Sits where the old top bar was, so it never covers a scene. */
+.journey .back { position: fixed; top: calc((var(--bar) - 2.75rem) / 2); left: var(--gap); z-index: 20; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.125rem 1.25rem 0.125rem 0.1875rem; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter: blur(8px); color: var(--fg); text-decoration: none; }
+.journey .back:hover { border-color: var(--fg); }
+.journey .back span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--accent); color: var(--bg); }
+.journey .bottom { bottom: 0; justify-content: center; gap: clamp(0.75rem, 4vw, 3rem); font-variant-numeric: tabular-nums; }
+.journey .bottom a { position: relative; padding-inline: 0.25rem; }
+.journey .bottom a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.25rem; height: 2px; background: var(--accent); }
+
+.journey svg.year, .journey svg.giant { display: block; width: 100%; overflow: visible; fill: var(--name); }
+.journey svg text { font-family: var(--display); font-weight: 800; font-size: 125px; }
+
+/* Opening and closing cards */
+.title-card { position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 1.5rem; padding: var(--bar) var(--gap); text-align: center; overflow: clip; }
+.title-card .lettering { width: min(100%, 72rem); }
+.journey svg.narrow { display: none; }
+.title-card .lettering svg.giant { height: clamp(7rem, 38svh, 22rem); }
+.title-card p { margin: 0; max-width: 40ch; font-size: 1.125rem; }
+.play, .journey .pill { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.25rem 1.75rem; border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); border-radius: 999px; color: var(--fg); text-decoration: none; }
+.play { padding-left: 0.375rem; }
+.play span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--accent); color: var(--bg); }
+.play:hover, .journey .pill:hover { border-color: var(--fg); }
+.end img { width: min(80vw, 30rem, 46svh); height: auto; margin-bottom: -4rem; filter: sepia(0.3); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(#000 60%, transparent 96%); mask-composite: intersect; }
+.title-card.end .lettering { position: relative; }
+.title-card.end .lettering svg.giant { height: clamp(4rem, 18svh, 11rem); fill: var(--fg); }
+.end div:not(.lettering) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.75rem; }
+.journey .plain { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--fg); text-underline-offset: 0.4rem; }
+
+/* Chapters. Base: a plain vertical timeline (also what reduced motion gets). */
+.shot { position: relative; scroll-margin-top: 0; }
+.shot article { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr); align-items: center; max-width: 80rem; margin-inline: auto; padding: 4rem var(--gap); }
+.frame { grid-column: 1; grid-row: 1; position: relative; aspect-ratio: 2.39 / 1; overflow: clip; border-radius: 0.5rem; }
+.frame svg.year { position: absolute; inset: 0; height: 100%; }
+.frame img { object-fit: cover; }
+/* A photo frame takes the photo's own shape, so nobody is cut off. */
+.shot .frame:has(img) { --max-h: calc(100svh - 2 * var(--bar) - 3rem); height: auto; aspect-ratio: var(--r); width: min(100%, calc(var(--max-h) * var(--r))); justify-self: center; }
+/* The resignation scene is one centred column, so its photo stays smaller than the screen. */
+.shot.cut .frame:has(img) { --max-h: 40svh; margin: 0 auto 1.5rem; }
+.frame:has(img) + .words .date { font-family: var(--display); font-weight: 800; font-size: 2.25rem; line-height: 1.1; }
+.words { grid-column: 3; grid-row: 1; }
+.flip .frame { grid-column: 3; }
+.flip .words { grid-column: 1; text-align: right; justify-items: end; }
+.words p { margin: 0; }
+.words .act { margin-bottom: 1.5rem; color: var(--muted); }
+.words .date { color: var(--accent); font-variant-numeric: tabular-nums; }
+.words h2 { margin: 0.25rem 0 0.75rem; font-family: var(--display); font-weight: 800; font-size: clamp(2.25rem, 4.5vw, 4.25rem); line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
+.words .place { margin-bottom: 0.75rem; color: var(--muted); }
+.words .story { font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.6; max-width: 44ch; }
+.flip .words .story { margin-left: auto; }
+.shot.interlude h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+.cut article { display: block; text-align: center; }
+.cut .words { justify-items: center; }
+.shot.cut .words .story { margin-inline: auto; }
+.shot.cut .words { text-align: center; justify-items: center; }
+
+/* The road: it shows up to a point just below the middle of the screen. */
+.road { position: absolute; top: 0; bottom: 0; left: calc(50% - 4rem); width: 8rem; --draw: clamp(0, calc((var(--p, 1) * 2.4 - 0.4) / 1.4), 1); }
+.road svg { width: 100%; height: 100%; }
+.road path { fill: none; vector-effect: non-scaling-stroke; }
+.road .tar { stroke: var(--card); stroke-width: 16; }
+.road .dash { stroke: var(--line); stroke-width: 2; stroke-dasharray: 8 12; }
+.road .lit { stroke: var(--accent); }
+.road path.lit { clip-path: inset(0 0 calc((1 - var(--draw)) * 100%) 0); }
+.road i { position: absolute; top: 50%; width: 0.875rem; height: 0.875rem; margin: -0.4375rem; border-radius: 50%; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) calc(clamp(0, (var(--draw) - 0.49) * 40, 1) * 100%), var(--bg)); }
+.cut .road { display: none; }
+
+/* Screens too short to hold a pinned scene (sideways phones) get the plain timeline. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+  .shot { height: 140svh; scroll-margin-top: -20svh; --in: clamp(0, calc((var(--p, 0.5) - 0.15) * 4), 1); --out: clamp(0, calc((var(--p, 0.5) - 0.64) * 4.5), 1); }
+  .shot article { position: sticky; top: 0; height: 100svh; align-content: center; padding-block: var(--bar); opacity: calc(var(--in) * (1 - var(--out))); }
+  /* A slow push-in on the picture, like a camera. */
+  .frame > * { transform: scale(calc(0.94 + var(--p, 0.5) * 0.14)); }
+  .frame img { transform: scale(calc(1 + var(--p, 0.5) * 0.04)); }
+  /* The words arrive one line after another. */
+  .words > * { --line-in: clamp(0, calc((var(--in) - var(--d, 0)) * 2.5), 1); opacity: var(--line-in); transform: translateY(calc((1 - var(--line-in)) * 1.5rem)); }
+  .words .date { --d: 0.1; }
+  .words h2 { --d: 0.25; }
+  .words .place { --d: 0.4; }
+  .words .story { --d: 0.55; }
+  /* The resignation: short, and almost black. */
+  .shot.cut, .shot.interlude { height: 110svh; scroll-margin-top: -5svh; }
+  .cut article { background: #000; max-width: none; }
+}
+
+@media (max-width: 48rem) {
+  .shot article { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.5rem; padding-left: 3.5rem; }
+  .frame, .flip .frame { grid-column: 1; grid-row: 1; aspect-ratio: auto; height: min(22svh, 11rem); }
+  .shot .frame:has(img) { --max-h: 28svh; }
+  .frame:has(img) + .words .date { font-size: 1.75rem; }
+  .title-card .lettering { display: grid; justify-items: center; gap: 0.75rem; }
+  .journey svg.wide { display: none; }
+  .journey svg.narrow { display: block; }
+  .title-card .lettering svg.narrow { height: 19svh; }
+  .title-card.end .lettering svg.narrow { height: 8svh; }
+  .title-card svg.first { width: 62%; }
+  .words, .flip .words { grid-column: 1; grid-row: 2; text-align: left; justify-items: start; }
+  .flip .words .story { margin-left: 0; }
+  .road { left: 0.25rem; width: 2.75rem; }
+  .road path.tar { stroke-width: 10; }
+  .cut article { padding-inline: var(--gap); }
+  .cut .words { grid-row: auto; text-align: center; }
+}
+/* Short phones: everything a step smaller, so the longest scene still fits. */
+@media (max-width: 48rem) and (max-height: 45rem) {
+  .shot article { gap: 0.75rem; }
+  .frame, .flip .frame { height: 15svh; }
+  .shot .frame:has(img) { --max-h: 20svh; }
+  .frame:has(img) + .words .date { font-size: 1.25rem; }
+  .words .act { margin-bottom: 0.5rem; }
+  .words h2 { font-size: 1.75rem; margin-block: 0 0.5rem; }
+  .words .place { margin-bottom: 0.5rem; font-size: 0.875rem; }
+  .words .story { font-size: 0.875rem; line-height: 1.5; }
+}

@@ -1,252 +1,107 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import {
-  ChevronDown,
-  Linkedin,
-  Github,
-  Instagram,
-  Facebook,
-  MapPin,
-} from "lucide-react";
 import { personalInfo } from "@/lib/data";
-import Image from "next/image";
-import { useTheme } from "next-themes";
+import { still, useProgress } from "./fx";
+import Matrix from "./Matrix";
+import Handwriting from "./Handwriting";
+import About from "./About";
+import { Intro } from "./Socials";
 
-const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
+const Smoke = dynamic(() => import("./Smoke"), { ssr: false });
 
 export default function Hero() {
-  const [text, setText] = useState("");
-  const [showGlitch, setShowGlitch] = useState(false);
-  const { resolvedTheme } = useTheme();
-  const [isDark, setIsDark] = useState(true);
+  const [pinned, setPinned] = useState(false);
+  const [second, setSecond] = useState(false);
+  const ref = useProgress<HTMLDivElement>(
+    (r, vh) => -r.top / Math.max(1, r.height - vh),
+    (p) => setSecond(p > 0.12),
+  );
+  const [smoke, setSmoke] = useState(""); // the portrait file the smoke draws with
 
+  // The smoke only shows after scrolling, so three.js loads on the first sign of it.
   useEffect(() => {
-    setIsDark(resolvedTheme !== "light");
-  }, [resolvedTheme]);
-
-  useEffect(() => {
-    let i = 0;
-    const timer = setInterval(() => {
-      setText(personalInfo.title.slice(0, i));
-      i++;
-      if (i > personalInfo.title.length) {
-        clearInterval(timer);
-      }
-    }, 100);
-
-    return () => clearInterval(timer);
+    if (still()) return;
+    setPinned(true); // without JS or with reduced motion the two screens simply stack
+    // Reuse whichever portrait the browser picked, so phones never download both.
+    const wake = () => setSmoke(ref.current?.querySelector<HTMLImageElement>(".person img")?.currentSrc || "/hero-1.webp");
+    const signs = ["scroll", "wheel", "touchstart", "keydown"];
+    signs.forEach((e) => addEventListener(e, wake, { once: true, passive: true }));
+    return () => signs.forEach((e) => removeEventListener(e, wake));
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  // From the journey page: the pinned screen adds its height after the jump to Contact, so jump again.
+  useEffect(() => {
+    const id = pinned && sessionStorage.getItem("goto");
+    if (!id) return;
+    sessionStorage.removeItem("goto");
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, [pinned]);
 
-  const triggerGlitch = () => {
-    setShowGlitch(true);
-    setTimeout(() => setShowGlitch(false), 600);
-  };
+  // Name and portrait drift opposite ways with the pointer, and the light follows it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || still()) return;
+    let frame = 0, x = 0, y = 0, tx = 0, ty = 0;
+    const step = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      el.style.setProperty("--mx", x.toFixed(4));
+      el.style.setProperty("--my", y.toFixed(4));
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      tx = e.clientX / innerWidth - 0.5;
+      ty = e.clientY / innerHeight - 0.5;
+      frame ||= requestAnimationFrame(step);
+    };
+    addEventListener("pointermove", move, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("pointermove", move);
+    };
+  }, [ref]);
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10"></div>
-
-      <Suspense fallback={null}>
-        <HeroScene isDark={isDark} />
-      </Suspense>
-
-      <div className="max-w-4xl mx-auto text-center space-y-12 relative z-10">
-        <div className="relative mx-auto w-48 h-48 mb-8">
-          <div
-            className="absolute inset-0 rounded-full border-2 border-vintage-accent/40 animate-spin"
-            style={{ animationDuration: "20s" }}
-          />
-          <div
-            className="absolute inset-2 rounded-full border border-vintage-accent/20 animate-spin"
-            style={{ animationDuration: "15s", animationDirection: "reverse" }}
-          />
-
-          <div className="absolute inset-4 rounded-full bg-vintage-accent/10 animate-pulse" />
-
-          <div
-            className="glitch-container relative w-full h-full rounded-full overflow-hidden border-4 border-vintage-accent/30 cursor-pointer group"
-            onClick={triggerGlitch}
-            onMouseEnter={() => setShowGlitch(true)}
-            onMouseLeave={() => setShowGlitch(false)}
-          >
-            <div className="absolute inset-0 -z-10  rounded-full before:content-[''] before:absolute before:inset-[-8px] before:rounded-full before:bg-[radial-gradient(circle,theme(colors.vintage-accent/40)_0%,transparent_60%)] before:blur-[8px] before:animate-[pulseRing_2.6s_ease-in-out_infinite]" />
-
-            <Image
-              src={
-                personalInfo.image ||
-                "/placeholder.svg?height=200&width=200&query=professional developer portrait"
-              }
-              alt={personalInfo.name}
-              width={200}
-              height={200}
-              className="glitch-image w-full h-full object-cover transition-all duration-500 group-hover:scale-110"
-            />
-
-            {showGlitch && (
-              <>
-                <div className="glitch-overlay glitch-overlay-1" />
-                <div className="glitch-overlay glitch-overlay-2" />
-                <div className="glitch-overlay glitch-overlay-3" />
-              </>
-            )}
-
-            <div className="scan-lines" />
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <h1 className="text-2xl md:text-7xl font-bold font-mono text-vintage-text relative">
-            <span className="inline-block animate-fade-in-up">
-              {personalInfo.name.split("").map((char, index) => (
-                <span
-                  key={index}
-                  className="inline-block hover:text-vintage-accent transition-colors duration-300 cursor-default"
-                  style={{
-                    animationDelay: `${index * 0.1}s`,
-                    animation: "fadeInUp 0.6s ease-out forwards",
-                  }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
-            </span>
-          </h1>
-
-          <div className="h-8 relative">
-            <p className="text-xl md:text-2xl font-mono text-vintage-accent">
-              {text}
-              <span className="animate-pulse text-vintage-accent">_</span>
-            </p>
-
-            <div
-              className="absolute right-0 top-0 w-1 h-8 animate-pulse opacity-75"
-              style={{ backgroundColor: "var(--vintage-accent)" }}
-            />
-          </div>
-
-          <p className="flex items-center justify-center gap-1.5 text-sm text-vintage-muted font-mono">
-            <MapPin className="w-4 h-4" />
-            {personalInfo.location}
-          </p>
-        </div>
-
-        <div className="flex justify-center space-x-6">
-          {[
-            { icon: Linkedin, href: personalInfo.social.linkedin, delay: "0s" },
-            { icon: Github, href: personalInfo.social.github, delay: "0.1s" },
-            {
-              icon: Instagram,
-              href: personalInfo.social.instagram,
-              delay: "0.2s",
-            },
-            {
-              icon: Facebook,
-              href: personalInfo.social.facebook,
-              delay: "0.3s",
-            },
-          ].map(({ icon: Icon, href, delay }, index) => (
-            <a
-              key={index}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-lg bg-vintage-card border border-vintage-border hover:border-vintage-accent transition-all duration-300 interactive-scale glow-effect group relative overflow-hidden"
-              style={{ animationDelay: delay }}
-            >
-              <Icon className="w-6 h-6 text-vintage-muted group-hover:text-vintage-accent transition-colors relative z-10" />
-
-              <div className="absolute inset-0 bg-vintage-accent/10 scale-0 group-hover:scale-100 transition-transform duration-300 rounded" />
-            </a>
+    <div ref={ref} className={pinned ? "hero-track pinned" : "hero-track"}>
+    <div className="pin">
+    <section id="top" className="hero">
+      {smoke && <Smoke src={smoke} />}
+      <Matrix />
+      <Handwriting />
+      <h1 className="sr-only">{personalInfo.name}, {personalInfo.role}, {personalInfo.location}</h1>
+      <div className="wordmark" aria-hidden="true">
+        <span className="name">
+          {personalInfo.name.toUpperCase().split(" ").map((word) => (
+            <svg key={word} className="word" viewBox="0 0 1000 100" preserveAspectRatio="none">
+              <text x="0" y="100" textLength="1000" lengthAdjust="spacingAndGlyphs">{word}</text>
+            </svg>
           ))}
-        </div>
-
-        <p
-          className="text-lg md:text-xl text-vintage-muted hover:text-white transition-colors duration-300 max-w-2xl mx-auto leading-relaxed opacity-0 animate-fade-in-up"
-          style={{ animationDelay: "1s", animationFillMode: "forwards" }}
-        >
-          {personalInfo.description}
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
-            onClick={() => scrollToSection("projects")}
-            className="px-8 py-3 rounded-lg bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
-            style={{ animationDelay: "1.2s", animationFillMode: "forwards" }}
-          >
-            <span className="relative z-10">View Projects</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          </button>
-
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="px-8 py-3 rounded-lg border-2 border-vintage-accent font-mono font-semibold text-vintage-accent transition-all duration-300 interactive-scale opacity-0 animate-fade-in-up hover:bg-vintage-accent hover:text-white"
-            style={{
-              animationDelay: "1.4s",
-              animationFillMode: "forwards",
-            }}
-          >
-            Contact Me
-          </button>
-
-          <a
-            href={process.env.NEXT_PUBLIC_RESUME_LINK as string}
-            download
-            className="px-5 py-4 rounded-lg bg-vintage-accent text-white  font-mono font-semibold hover:bg-vintage-accent/90 transition-all duration-300 interactive-scale glow-effect relative overflow-hidden group opacity-0 animate-fade-in-up"
-            style={{ animationDelay: "1.6s", animationFillMode: "forwards" }}
-          >
-            <span className="relative z-10">Download Resume</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          </a>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-6 pt-8">
-          {[
-            { text: "About", section: "about", delay: "1.6s" },
-            { text: "Experience", section: "experience", delay: "1.7s" },
-            { text: "Education", section: "education", delay: "1.8s" },
-            { text: "Certificates", section: "certificates", delay: "1.9s" },
-            { text: "Skills", section: "skills", delay: "2.0s" },
-          ].map(({ text, section, delay }) => (
-            <button
-              key={section}
-              onClick={() => scrollToSection(section)}
-              className="text-vintage-muted hover:text-vintage-accent transition-all duration-300 font-mono text-sm interactive-scale relative group opacity-0 animate-fade-in-up"
-              style={{ animationDelay: delay, animationFillMode: "forwards" }}
-            >
-              {text}
-              <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-vintage-accent group-hover:w-full transition-all duration-300" />
-            </button>
-          ))}
+        </span>
+      </div>
+      <div className="person-pos">
+        <div className="person">
+          <picture>
+            <source media="(max-width: 48rem)" type="image/avif" srcSet="/hero-1-828.avif" />
+            <source media="(max-width: 48rem)" srcSet="/hero-1-828.webp" />
+            <source type="image/avif" srcSet="/hero-1.avif" />
+            <img src="/hero-1.webp" alt={`Portrait of ${personalInfo.name}, ${personalInfo.title}`} width={1228} height={1281} fetchPriority="high" />
+          </picture>
+          <div className="grade" aria-hidden="true" />
         </div>
       </div>
-
-      {/* Accent (red) corner brackets — top */}
-      <div
-        className="absolute top-10 left-10 w-20 h-20 border-l-2 border-t-2 border-vintage-accent/30 opacity-0 animate-fade-in"
-        style={{ animationDelay: "2.2s", animationFillMode: "forwards" }}
-      />
-      <div
-        className="absolute top-10 right-10 w-20 h-20 border-r-2 border-t-2 border-vintage-accent/30 opacity-0 animate-fade-in"
-        style={{ animationDelay: "2.4s", animationFillMode: "forwards" }}
-      />
-      {/* Secondary (cyan) corner brackets — bottom */}
-      <div
-        className="absolute bottom-10 left-10 w-20 h-20 border-l-2 border-b-2 border-vintage-accent/30 opacity-0 animate-fade-in"
-        style={{ animationDelay: "2.6s", animationFillMode: "forwards" }}
-      />
-      <div
-        className="absolute bottom-10 right-10 w-20 h-20 border-r-2 border-b-2 border-vintage-accent/30 opacity-0 animate-fade-in"
-        style={{ animationDelay: "2.8s", animationFillMode: "forwards" }}
-      />
+      <p className="tag">
+        <span>{personalInfo.title}</span>
+        <span>{personalInfo.location}</span>
+      </p>
+      <div className="hero-copy" inert={pinned && second}>
+        <Intro />
+      </div>
+      <a className="mail" href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
     </section>
+    <About hidden={pinned && !second} />
+    </div>
+    </div>
   );
 }

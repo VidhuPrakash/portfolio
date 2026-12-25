@@ -1,126 +1,50 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
-const jetbrainsMono = JetBrains_Mono({
+import NextTopLoader from "nextjs-toploader";
+import { personalInfo, seo } from "@/lib/data";
+const display = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
+  weight: "800",
+  variable: "--font-display",
 });
-const inter = Inter({
+const body = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
+  variable: "--font-body",
 });
+
+const { url: site, title, description } = seo;
+
+export const viewport: Viewport = { themeColor: "#100e0d" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.vidhuprakash.dev"),
-  title:
-    "Vidhu Prakash T P - Full Stack Developer | Freelancer | Software Development Engineer",
-  description:
-    "Experienced Full Stack Developer based in Kerala, India, specializing in React, Next.js, Node.js, and modern web technologies. Creating innovative digital solutions with clean code and creative design.",
-  keywords: [
-    "full stack developer kerala",
-    "web developer kerala",
-    "freelance developer kerala",
-    "full stack developer",
-    "web development",
-    "React developer",
-    "Next.js expert",
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "portfolio",
-    "software engineer",
-    "frontend developer",
-    "backend developer",
-  ],
-  authors: [{ name: "Vidhu Prakash T P", url: "https://vidhuprakash.dev" }],
-  creator: "Vidhu Prakash T P",
-  publisher: "Vidhu Prakash T P",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://www.vidhuprakash.dev",
-    title: "Vidhu Prakash T P - Full Stack Developer",
-    description:
-      "Experienced Full Stack Developer creating innovative digital solutions with modern web technologies.",
-    siteName: "Vidhu Prakash Portfolio",
-    images: [
-      {
-        url: "/profile-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vidhu Prakash T P - Full Stack Developer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vidhu Prakash T P - Full Stack Developer",
-    description:
-      "Experienced Full Stack Developer creating innovative digital solutions with modern web technologies.",
-    images: ["/profile-image.jpg"],
-  },
-  alternates: {
-    canonical: "https://www.vidhuprakash.dev",
-  },
+  metadataBase: new URL(site),
+  title,
+  description,
+  authors: [{ name: personalInfo.name, url: site }],
+  creator: personalInfo.name,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  alternates: { canonical: "/" },
+  openGraph: { type: "profile", locale: "en_IN", url: "/", title, description, siteName: personalInfo.name },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// Runs before first paint: the intro plays once per browser session, and any tap, key or scroll skips it.
+const introOnce = `try{var d=document.documentElement;if(sessionStorage.getItem("intro"))d.dataset.seen="";else{sessionStorage.setItem("intro","1");["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,function(){d.dataset.skip=""},{once:true,passive:true})})}}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#ff6b6b" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Vidhu Prakash T P",
-              jobTitle: "Software Engineer",
-              url: "https://www.vidhuprakash.dev",
-              image: "https://www.vidhuprakash.dev/profile-image.jpg",
-              address: {
-                "@type": "PostalAddress",
-                addressRegion: "Kerala",
-                addressCountry: "IN",
-              },
-              sameAs: [
-                "https://linkedin.com/in/fullstackdev-vidhuprakashtp",
-                "https://github.com/VidhuPrakash",
-                "https://www.instagram.com/vidhu.prakashhh",
-                "https://www.facebook.com/vidhu.prakashhh/",
-              ],
-            }),
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: introOnce }} />
       </head>
-      <body>
+      {/* Browser extensions (ClickUp and others) add attributes here before React loads. */}
+      <body suppressHydrationWarning>
         <Analytics />
-        <ThemeProvider
-          defaultTheme="dark"
-          enableSystem={true}
-          disableTransitionOnChange
-        >
+        <NextTopLoader color="var(--accent)" showSpinner={false} showForHashAnchor={false} />
+        <ThemeProvider defaultTheme="dark" enableSystem={true} disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>
