@@ -1,146 +1,48 @@
 "use client";
 
-import { useRef, useMemo, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
-import * as THREE from "three";
+import { Canvas } from "@react-three/fiber";
+import { Html, OrbitControls } from "@react-three/drei";
+import { lines, logos, shapes } from "./skillIcons";
 
-interface SkillBadgeProps {
-  name: string;
-  position: [number, number, number];
-  accentColor: string;
-  isDark: boolean;
+// Points spread evenly over a sphere.
+function spot(i: number, n: number, r = 2.3): [number, number, number] {
+  const phi = Math.acos(1 - (2 * (i + 0.5)) / n);
+  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  return [r * Math.cos(theta) * Math.sin(phi), r * Math.cos(phi), r * Math.sin(theta) * Math.sin(phi)];
 }
 
-function SkillBadge({ name, position, accentColor, isDark }: SkillBadgeProps) {
-  const meshRef = useRef<THREE.Mesh>(null!);
-  const [hovered, setHovered] = useState(false);
-  const targetScale = useRef(1);
-  const dotColor = accentColor;
-
-  useFrame(() => {
-    if (!meshRef.current) return;
-    targetScale.current = hovered ? 1.5 : 1;
-    const s = meshRef.current.scale.x;
-    const newS = s + (targetScale.current - s) * 0.1;
-    meshRef.current.scale.setScalar(newS);
-  });
-
+/** A logo alone where it is unmistakable; otherwise an icon with a short caption. */
+function Orb({ skill }: { skill: string }) {
+  const [key, caption] = logos[skill] ?? [];
+  const shape = key ? shapes[key] : undefined;
+  const Line = lines[skill];
+  const text = shape ? caption : skill;
   return (
-    <mesh
-      ref={meshRef}
-      position={position}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHovered(true);
-      }}
-      onPointerOut={() => setHovered(false)}
-    >
-      <sphereGeometry args={[0.12, 16, 16]} />
-      <meshStandardMaterial
-        color={hovered ? dotColor : isDark ? "#444" : "#bbb"}
-        emissive={hovered ? dotColor : "#000000"}
-        emissiveIntensity={hovered ? 0.5 : 0}
-      />
-      <Html
-        center
-        distanceFactor={12}
-        style={{ pointerEvents: "none", userSelect: "none" }}
-      >
-        <div
-          style={{
-            background: hovered
-              ? accentColor
-              : isDark
-                ? "rgba(17,17,17,0.88)"
-                : "rgba(255,255,255,0.88)",
-            color: hovered ? "#fff" : isDark ? "#e8e8e8" : "#1a1a1a",
-            border: `1px solid ${hovered ? "transparent" : isDark ? "#333" : "#dee2e6"}`,
-            padding: "2px 9px",
-            fontSize: "11px",
-            fontFamily: "monospace",
-            whiteSpace: "nowrap",
-            borderRadius: "2px",
-            boxShadow: hovered ? `0 0 14px ${accentColor}90` : "none",
-            transition: "all 0.2s ease",
-            transform: "translateZ(0)",
-          }}
-        >
-          {name}
-        </div>
-      </Html>
-    </mesh>
+    <span className={text ? "orb" : "orb orb-logo"} data-name={skill}>
+      {shape ? (
+        <svg viewBox={`0 0 ${shape.box} ${shape.box}`} fill="currentColor" fillRule={shape.evenOdd ? "evenodd" : undefined}>
+          {shape.d.map((d) => <path key={d} d={d} />)}
+        </svg>
+      ) : Line ? <Line /> : null}
+      {text}
+    </span>
   );
 }
 
-function OrbitScene({
-  skills,
-  accentColor,
-  isDark,
-}: {
-  skills: string[];
-  accentColor: string;
-  isDark: boolean;
-}) {
-  const groupRef = useRef<THREE.Group>(null!);
-
-  useFrame(({ clock }) => {
-    if (!groupRef.current) return;
-    groupRef.current.rotation.y += 0.003;
-    groupRef.current.rotation.x = Math.sin(clock.elapsedTime * 0.4) * 0.08;
-  });
-
-  const positions = useMemo<[number, number, number][]>(() => {
-    return skills.map((_, i) => {
-      const phi = Math.acos(-1 + (2 * i) / skills.length);
-      const theta = Math.sqrt(skills.length * Math.PI) * phi;
-      const r = 3.4;
-      return [
-        r * Math.cos(theta) * Math.sin(phi),
-        r * Math.sin(theta) * Math.sin(phi),
-        r * Math.cos(phi),
-      ];
-    });
-  }, [skills.length]);
-
+export default function SkillsOrbit({ skills, running, spin }: { skills: string[]; running: boolean; spin: boolean }) {
+  // The camera steps back on phones, so tiles at the rim stay inside the box. Client only (ssr: false).
   return (
-    <group ref={groupRef}>
-      <ambientLight intensity={isDark ? 0.4 : 0.9} />
-      <pointLight
-        position={[5, 5, 5]}
-        intensity={isDark ? 1.2 : 0.7}
-        color={accentColor}
-      />
-      <pointLight position={[-5, -5, -5]} intensity={0.3} />
+    <Canvas camera={{ position: [0, 0, innerWidth < 480 ? 8.2 : 7], fov: 50 }} frameloop={running ? "always" : "never"} style={{ touchAction: "pan-y" }}>
+      <mesh>
+        <icosahedronGeometry args={[1.5, 1]} />
+        <meshBasicMaterial color="#ff6a13" wireframe />
+      </mesh>
       {skills.map((skill, i) => (
-        <SkillBadge
-          key={`${skill}-${i}`}
-          name={skill}
-          position={positions[i]}
-          accentColor={accentColor}
-          isDark={isDark}
-        />
+        <Html key={skill} position={spot(i, skills.length)} center distanceFactor={7} zIndexRange={[5, 0]}>
+          <Orb skill={skill} />
+        </Html>
       ))}
-    </group>
-  );
-}
-
-export default function SkillsOrbit({
-  skills,
-  isDark,
-}: {
-  skills: string[];
-  isDark: boolean;
-}) {
-  const accentColor = isDark ? "#ff4757" : "#dc3545";
-
-  return (
-    <Canvas
-      camera={{ position: [0, 0, 7], fov: 55 }}
-      gl={{ alpha: true, antialias: true }}
-      style={{ width: "100%", height: "100%" }}
-    >
-      <OrbitScene skills={skills} accentColor={accentColor} isDark={isDark} />
+      <OrbitControls enableZoom={false} enablePan={false} autoRotate={spin} autoRotateSpeed={1.2} />
     </Canvas>
   );
 }

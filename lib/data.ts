@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: "Vidhu Prakash T P",
+  name: "Vidhu Prakash",
   title: "Software Engineer",
   subtitle: "Full Stack Developer",
   description:
@@ -16,22 +16,42 @@ export const personalInfo = {
     facebook: "https://www.facebook.com/vidhu.prakashhh/",
   },
   aboutOne: `I'm a full-stack developer with 3+ years of experience designing, building, and deploying web applications. I'm hands-on with RAG-based AI features and agentic AI development, with a focus on shipping practical, production-ready solutions.`,
-  aboutTwo: `When I'm not working, I dig into AI products, explore new AI tools, and build my own AI-powered projects. I enjoy owning things end-to-end — from the initial idea all the way through to production deployment.`,
+  aboutTwo: `When I'm not working, I dig into AI products, explore new AI tools, and build my own AI-powered projects. I enjoy owning things end-to-end, from the initial idea all the way through to production deployment.`,
+  fullName: "Vidhu Prakash T P",
+  role: "freelance full stack developer",
+  headline: "Full-stack developer with 3+ years of experience. I work on RAG features and agentic AI, and ship things people can use.",
+  freelance: "Open to freelance work. Projects for clients across the world, mostly in India.",
+  buildLead: "I build",
+  buildTail: "from first design to production",
+  whatsappMessage: "Hi Vidhu, I have an idea I want to turn into a product.",
+  loader: "You are about to see the portfolio of",
 };
 export const experiences = [
   {
     id: 1,
     title: "Software Development Engineer II",
+    company: "Fletten Labs",
+    location: "Mukkam, Calicut, Kerala",
+    period: "Apr 2026 - Present",
+    description:
+      "Promoted to SDE II in April 2026. Take end-to-end ownership of features from initial design through production deployment, along with management-side responsibilities.",
+    achievements: [
+      "Led projects by breaking them into tasks, assigning them to colleagues for collaborative delivery, and reviewing their code",
+      "Took part in client meetings and ran regular sync calls, cutting blocked task time by an estimated 20%",
+      "Built AI solutions and gained hands-on experience in mobile app development, including Google Play Console",
+    ],
+  },
+  {
+    id: 4,
+    title: "Software Development Engineer I",
     company: "Profile Business Solutions",
     location: "Mukkam, Calicut, Kerala",
-    period: "Jul 2025 - Present",
+    period: "Jul 2025 - Apr 2026",
     description:
-      "Joined as SDE I, promoted to SDE II in June 2026. Work in a lean startup engineering team, taking end-to-end ownership of features from initial design through production deployment, with hands-on exposure to DevOps practices. Built and shipped full-stack features across Next.js/React front ends and Node.js/Hono.js backend services.",
+      "Joined a lean startup engineering team, with hands-on exposure to DevOps practices. Built and shipped full-stack features across Next.js/React front ends and Node.js/Hono.js backend services.",
     achievements: [
       "Promoted to SDE II after strong performance and improved project handover processes",
-      "Took on management-side responsibilities including project onboarding and training for new joinees",
       "Managed and deployed services on AWS EC2, improving release velocity by 50% through automated deployments",
-      "Took part in client meetings and ran regular sync calls, cutting blocked task time by an estimated 20%",
       "Built quick MVPs to demonstrate product capabilities to clients",
       "Gained hands-on exposure to Cloudflare Workers and DevOps practices",
     ],
@@ -141,7 +161,7 @@ export const personalProjects = [
   },
   {
     id: 5,
-    title: "Vechicle Booking",
+    title: "Vehicle Booking",
     subtitle: "Vehicle Rental Platform",
     description:
       "Vehicle rental platform with a user-friendly interface for vehicle discovery, and personalized recommendations. Built with MERN stack.",
@@ -169,8 +189,32 @@ export const personalProjects = [
 
 export const companyProjects = [
   {
+    id: 7,
+    title: "FoYu Gifts E-commerce",
+    subtitle: "Online store, mobile app and custom services",
+    description:
+      "E-commerce for FoYu Gifts, personalised and corporate gifts in Kerala. The online store is a customised Shopify theme. A native Expo mobile app, still in development, reads the catalog through the Shopify Storefront API and previews your text and photo on personalised products. Custom services around the store include a CRM for leads and quotes, and services for customer uploads, account deletion requests and restock alerts.",
+    tech: ["Shopify", "Liquid", "Expo", "React Native", "Next.js", "Hono", "Drizzle ORM", "PostgreSQL", "Turborepo"],
+    github: null,
+    live: "https://foyugifts.com",
+    featured: true,
+    type: "company",
+  },
+  {
+    id: 8,
+    title: "Flemory",
+    subtitle: "Project management and client delivery platform (under development)",
+    description:
+      "Under development. Flemory is a project management and client delivery platform for services organisations, from client onboarding to project handover. Flem, its AI agent, answers clients in the portal and lets staff run Flemory by chat within their own permissions. When a client request clearly fits the approved scope, Flem creates the task and assigns it to the eligible team member with the fewest open tasks. Unclear requests go to a person. Also: rule-based automations, recurring tasks, an MCP server for Claude, chat, time tracking and a client interaction log. WhatsApp answering is planned.",
+    tech: ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "Prisma ORM", "Better Auth", "Socket.io", "Claude API", "Turborepo"],
+    github: null,
+    live: null,
+    featured: true,
+    type: "company",
+  },
+  {
     id: 1,
-    title: "Project Manager",
+    title: "PBS Project Manager",
     subtitle: "Multi-Tenant B2B Project Management Platform",
     description:
       "Architected a multi-tenant B2B SaaS platform supporting cross-organisation collaboration, built within a Turborepo monorepo with Next.js App Router and a Hono.js backend. Developed a hierarchical task system covering Projects, Key Activities, Tasks, and Sub-tasks, plus a Daily Timesheet module with full-day and half-day leave support, hours tracking, and manager approval workflows. Enforced five-tier RBAC (Owner, Admin, Manager, Employee, Vendor) with granular permission checks at the Hono.js middleware layer using better-auth, and applied SWR for optimistic UI updates.",
@@ -242,7 +286,7 @@ export const companyProjects = [
       "Next.js",
       "TypeScript",
       "GraphQL",
-      "Primsa ORM",
+      "Prisma ORM",
       "PostgreSQL",
       "Node.js",
       "Express.js",
@@ -276,12 +320,15 @@ export const skillCategories = [
       "TypeScript",
       "JavaScript",
       "Shadcn UI",
+      "BoardUI",
+      "Astryx UI",
       "Tailwind CSS",
       "AntDesign",
       "Bootstrap",
       "Material UI",
       "Redux",
       "Zustand",
+      "SWR",
       "Context API",
       "SSR, CSR, SSG",
       "HTML",
@@ -294,36 +341,42 @@ export const skillCategories = [
       "Node.js",
       "Express.js",
       "Hono.js",
+      "NestJS",
+      "Python",
+      "Django",
+      "FastAPI",
       "Wordpress",
+      "Shopify",
+      "Liquid",
       "Laravel",
       "Prisma ORM",
       "Drizzle ORM",
       "PGLite",
       "PostgreSQL",
+      "MySQL",
       "MongoDB",
       "Redis",
       "GraphQL",
       "REST API",
       "Apollo",
       "Socket.io",
-      "Firebase",
       "TanStack Query",
       "Joi",
       "Zod",
       "Swagger",
       "Better Auth",
+      "Cashfree",
+      "Razorpay",
     ],
+  },
+  {
+    title: "Cloud",
+    skills: ["AWS EC2", "AWS S3", "AWS RDS", "Cloudflare Workers", "Cloudflare D1", "VPS", "Vercel", "Docker", "GitHub", "GitHub Actions", "Supabase", "Firebase"],
   },
   {
     title: "Tools",
     skills: [
       "Git",
-      "Github",
-      "CloudeFlare worker",
-      "Vercel",
-      "AWS S3",
-      "AWS EC2",
-      "Docker",
       "Husky",
       "TurboRepo",
       "Webpack",
@@ -341,13 +394,22 @@ export const skillCategories = [
   },
   {
     title: "AI / ML",
-    skills: ["RAG", "QLoRA", "AI Agents"],
+    skills: ["RAG", "QLoRA", "AI Agents", "Claude API", "Prompt Engineering", "ChromaDB", "Groq", "Agentic Development"],
+  },
+  {
+    title: "Agentic Tools",
+    skills: ["Claude Code", "Cursor", "Windsurf", "Antigravity", "OpenCode", "GitHub Copilot"],
+  },
+  {
+    title: "Mobile",
+    skills: ["React Native", "Expo", "Flutter", "Firebase", "Google Play Console"],
   },
   {
     title: "Productivity Tools",
     skills: [
       "Jira",
       "Trello",
+      "ClickUp",
       "Slack",
       "Microsoft Teams",
       "Excel",
@@ -355,10 +417,6 @@ export const skillCategories = [
       "Eraser.io",
       "Keka",
       "Desklog",
-      "Agentic Development",
-      "GitHub Copilot",
-      "Claude Code",
-      "Cursor",
     ],
   },
 ];
@@ -535,6 +593,30 @@ export const skillsWithIcons = [
   }, // [2]
 ];
 
+// Services: the rotating hero line and the second screen.
+export const builds = ["Web Apps", "Mobile Apps", "Custom Applications", "AI Solutions", "Backend Servers", "ERP Systems", "HRMS Solutions", "CRM Systems", "SaaS Products", "E-commerce Stores", "LMS Platforms", "WhatsApp Automation"];
+
+// Shown under Contact, and repeated as structured data and in llms.txt. Keep every answer true to this file.
+export const faqs = [
+  {
+    q: "Who is Vidhu Prakash?",
+    a: `Vidhu Prakash T P is a full-stack developer from Kerala, India, with 3+ years of experience, and currently a ${experiences[0].title} at ${experiences[0].company}.`,
+  },
+  { q: "What can Vidhu Prakash build?", a: `${builds.join(", ")}.` },
+  {
+    q: "What has Vidhu Prakash built?",
+    a: "Selected work includes Clauva AI (contract analysis), PBS Project Manager (B2B project management), FoYu Gifts (an online store, with the mobile app still in development), an ERP stock management tool and Flemory (AI project management, under development).",
+  },
+  {
+    q: "Which technologies does Vidhu Prakash work with?",
+    a: "React, Next.js and TypeScript on the front end, Node.js, Python and PostgreSQL on the back end, RAG and AI agents for AI features, and React Native and Flutter for mobile.",
+  },
+  {
+    q: "Is Vidhu Prakash open to freelance work?",
+    a: `Yes, with projects for clients across the world, mostly in India. Send the form on this page or email ${personalInfo.email}.`,
+  },
+];
+
 export const stats = [
   { number: "50+", label: "Technologies" },
   { number: "10+", label: "Projects" },
@@ -556,6 +638,14 @@ export const education = [
       "Practical experience in application development and network programming",
       "Industrial training exposure in IT and engineering sectors",
     ],
+  },
+  {
+    id: 2,
+    degree: "Higher Secondary Education - Commerce and Business Studies",
+    institution: "GHSS Kavanur",
+    period: "2019 – 2021",
+    description:
+      "Studied the Commerce stream with Business Studies, covering how businesses are organised and run. Finished in 2021 and moved on to a Diploma in Computer Engineering.",
   },
 ];
 export const certificates = [
@@ -610,3 +700,220 @@ export const certificates = [
     skills: ["Ethical AI", "Google Cloud AI", "Bias Mitigation"],
   },
 ];
+
+export type Chapter = {
+  id: string;
+  year?: number; // left out for an in-between note, which is not a checkpoint
+  month?: string;
+  act?: string; // set on the first chapter of an act
+  title: string;
+  place?: string;
+  story: string;
+  image?: string; // a photo in public/journey/, e.g. "/journey/born.jpg"
+  alt?: string; // what the photo shows
+  ratio?: number; // the photo's width / height, so it is shown whole
+  cut?: boolean; // a short, near-black scene
+};
+
+// The "My Journey" page, in order.
+export const journey: Chapter[] = [
+  {
+    id: "born",
+    image: "/journey/born.webp",
+    ratio: 676 / 676,
+    alt: "Vidhu Prakash as a young child",
+    year: 2003,
+    act: "Act one: before the code",
+    title: "The opening shot",
+    story: "Every film needs a first frame, and mine is dated 2003. No script, no code, no job titles yet. Only the start of the story.",
+  },
+  {
+    id: "growing-up",
+    title: "Growing up",
+    place: "Childhood and school",
+    story: "Between the opening shot and the first milestone come the quiet years. Childhood first, then school: the 10th, followed by higher secondary studies. No big set pieces yet, just the lead character growing up.",
+  },
+  {
+    id: "commerce",
+    year: 2021,
+    title: "Commerce first",
+    place: "Higher secondary, Commerce with Business Studies",
+    story: "I finished higher secondary in Commerce with Business Studies. On paper, this was a business story. The very next scene changes the genre.",
+  },
+  {
+    id: "polytechnic",
+    year: 2021,
+    act: "Act two: learning the craft",
+    title: "The plot twist",
+    place: "AKNM Government Polytechnic College, Thirurangadi",
+    story: "Same year, new genre. I joined the college for a Diploma in Computer Engineering, and programming walked into the story. Application development, networks, hardware and embedded systems filled the frames that followed. Programming never left.",
+  },
+  {
+    id: "montage",
+    title: "The training montage",
+    place: "Self-taught, one day at a time",
+    story: "This is the montage between the big scenes. I learned a lot of new skills: HTML, CSS, JavaScript, Node.js, Python, Django, Flutter and more. Every day I tried to teach myself a new technology, and I kept practicing code. No big reveal yet. Just one line after another, until the next scene.",
+  },
+  {
+    id: "techfest",
+    image: "/journey/techfest.webp",
+    ratio: 1400 / 749,
+    alt: "Certificate of merit: first prize in C programming at ICONIX'24, a state level fest",
+    year: 2023,
+    title: "The first big win",
+    place: "State Level Polytechnic Colleges Techfest",
+    story: "C programming and problem solving, at the State Level Polytechnic Colleges Techfest. This was the first tech contest of my life, and I cracked it on the first try: first prize, with a cash award. Then it clicked. I had the potential to crack interviews.",
+  },
+  {
+    id: "trainee",
+    image: "/journey/techfriar.webp",
+    ratio: 492 / 258,
+    alt: "Techfriar logo",
+    year: 2023,
+    month: "August",
+    title: "First day on set",
+    place: "Techfriar Technologies, Infopark Kochi",
+    story: "Techfriar was the first company I ever interviewed with, and I cracked it on the first try. Still in the final year of my diploma, I joined as a Software Development Trainee, my first industry job. Live client projects, React on my screen and real work at stake.",
+  },
+  {
+    id: "diploma",
+    image: "/journey/college.webp",
+    ratio: 1268 / 708,
+    alt: "A college group photo, everyone in maroon tops and white and gold",
+    year: 2024,
+    title: "Curtain on the classroom",
+    place: "AKNM Government Polytechnic College, Thirurangadi",
+    story: "Diploma in Computer Engineering, complete, with a CGPA of 8.0. One chapter closed while the next was already rolling.",
+  },
+  {
+    id: "junior",
+    image: "/journey/first-team-table.webp",
+    ratio: 720 / 1248,
+    alt: "Laptops on a meeting room table, with two colleagues beside them",
+    year: 2024,
+    month: "June",
+    title: "The trainee badge comes off",
+    place: "Techfriar Technologies, Infopark Kochi",
+    story: "I was promoted to Junior Software Developer, with a full-time offer. The problems grew with the title: Next.js, Node.js, PostgreSQL and GraphQL, payment and identity verification integrations, and reviewing the interns' work inside a team of 30.",
+  },
+  {
+    id: "farewell",
+    image: "/journey/team.webp",
+    ratio: 1252 / 716,
+    alt: "The Techfriar team in a group photo",
+    year: 2025,
+    month: "July",
+    act: "Act three: into the product",
+    title: "Fade out",
+    story: "I resigned from Techfriar. Almost two years there had turned a student into a developer. Cut to black.",
+    cut: true,
+  },
+  {
+    id: "sde1",
+    image: "/journey/pbs.webp",
+    ratio: 720 / 480,
+    alt: "The PBS sign of Profile Business Solutions",
+    year: 2025,
+    month: "July",
+    title: "A new location",
+    place: "Profile Business Solutions, Mukkam, Calicut",
+    story: "Same month, new scene. I joined as Software Development Engineer I (SDE-1). A lean team, and features that were mine from the first design to production.",
+  },
+  {
+    id: "campus",
+    image: "/journey/chief-guest.webp",
+    ratio: 720 / 720,
+    alt: "Vidhu Prakash receiving a memento at the department association event",
+    title: "Honor from campus as chief guest",
+    place: "AKNM Government Polytechnic College, Thirurangadi",
+    story: "The story loops back to where act two began. My college honored me as chief guest, to inaugurate my department association. I gave a short talk with some tech guidance, and told the little story of my life.",
+  },
+  {
+    id: "sde2",
+    image: "/journey/fletten.webp",
+    ratio: 540 / 304,
+    alt: "Fletten logo",
+    year: 2026,
+    month: "April",
+    title: "Level two",
+    place: "Fletten, formerly Profile Business Solutions",
+    story: "I was promoted to Software Development Engineer II (SDE-2). The role reaches past the code: leading projects, sharing tasks with colleagues, reviewing code, joining client calls, deploying on AWS and building quick MVPs and AI solutions. The story is still being written.",
+  },
+];
+
+/** Used by page metadata, structured data and llms.txt, so they cannot drift apart. */
+export const seo = {
+  service: "Freelance full stack development",
+  region: "Kerala",
+  country: "IN",
+  areas: [
+    { type: "City", name: "Malappuram" },
+    { type: "City", name: "Kozhikode", alternateName: "Calicut" },
+    { type: "State", name: "Kerala" },
+    { type: "Country", name: "India" },
+  ],
+  knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+  url: "https://www.vidhuprakash.dev",
+  title: "Vidhu Prakash | Freelance Full Stack Developer in Kerala, India",
+  description:
+    "Freelance full stack developer from Kerala, India, serving Malappuram, Calicut and clients worldwide: web apps, online stores, mobile apps and AI.",
+};
+
+/** Big project screens under Selected work, in this order. `title` must match a project above. */
+export type Featured = { title: string; status?: string; summary: string; kind: "pipe" | "flow" | "tree"; steps: [name: string, note: string][] };
+
+export const featuredProjects: Featured[] = [
+  {
+    title: "Flemory",
+    status: "Under development",
+    summary: "AI project management and client delivery for services teams. Flem, the built-in AI agent, answers clients and assigns their clear, in-scope requests automatically.",
+    kind: "pipe",
+    steps: [["Client asks", "Portal chat"], ["Flem checks", "Approved scope"], ["Auto-assign", "Fewest open tasks"]],
+  },
+  {
+    title: "FoYu Gifts E-commerce",
+    summary: "Online store, mobile app and custom services for a personalised and corporate gifts business in Kerala. The app is still in development.",
+    kind: "flow",
+    steps: [["Online store", "Shopify"], ["Mobile app", "Expo"], ["Custom services", "CRM and more"]],
+  },
+  {
+    title: "Clauva AI",
+    summary: "Contract analysis with two RAG pipelines: clause Q&A and risk scoring. Planned, built and shipped solo.",
+    kind: "pipe",
+    steps: [["Retrieve", "Bi-encoder fetch"], ["Rerank", "CrossEncoder"], ["Generate", "Llama 3.3 70B via Groq"]],
+  },
+  {
+    title: "PBS Project Manager",
+    summary: "B2B project management platform with daily timesheets, manager approval and five access roles.",
+    kind: "tree",
+    steps: [["Project", ""], ["Key activity", ""], ["Task", ""], ["Sub-task", ""]],
+  },
+  {
+    title: "ERP Stock Management Tool",
+    summary: "Clothing stock management, built as a freelance project for retail operations.",
+    kind: "flow",
+    steps: [["Inventory", ""], ["Stock movements", ""], ["Product data", ""]],
+  },
+];
+
+/** The idea button blends through these, 5 seconds each. */
+export const pitches: [ask: string, answer: string][] = [
+  ["Have an idea?", "Click to turn it into a product"],
+  ["Want to build a product?", "Click to plan and build it together"],
+  ["Need a business solution?", "Click to build what your business needs"],
+];
+
+/** The two rows of the stack that slide past after the first screen. */
+export const stackRows = [
+  "Next.js  React  TypeScript  Node.js  Hono.js  PostgreSQL",
+  "FastAPI  ChromaDB  Supabase  Docker  AWS EC2  RAG",
+];
+
+/** Words around the journey. The chapters themselves are in `journey`. */
+export const journeyPage = {
+  label: "My Journey",
+  title: "My journey: from school to software engineer",
+  description: `The journey of ${personalInfo.name} from 2003 to today: school, a computer engineering diploma, Techfriar Technologies and Fletten, told scene by scene.`,
+  intro: "Born in 2003. Still in production.",
+  outro: "The next scene is not written yet. Have an idea? It could be yours.",
+};
