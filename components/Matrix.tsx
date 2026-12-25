@@ -62,7 +62,7 @@ export default function Matrix() {
       if (!visible || t - last < 55) return; // about 18 steps a second
       last = t;
       // Scrolling hands the hero over to the smoke.
-      const fade = 1 - (Number(hero.closest<HTMLElement>(".hero-track")!.style.getPropertyValue("--p")) || 0) * 4;
+      const fade = 1 - (Number(hero.closest<HTMLElement>(".hero-track")!.style.getPropertyValue("--p")) || 0) * 2.6;
       canvas.style.opacity = String(Math.max(0, fade));
       if (fade <= 0) return;
 

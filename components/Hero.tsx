@@ -16,7 +16,7 @@ export default function Hero() {
   const [second, setSecond] = useState(false);
   const ref = useProgress<HTMLDivElement>(
     (r, vh) => -r.top / Math.max(1, r.height - vh),
-    (p) => setSecond(p > 0.12),
+    (p) => setSecond(p > 0.18), // where the first screen's copy has faded out
   );
   const [smoke, setSmoke] = useState(""); // the portrait file the smoke draws with
 

@@ -125,7 +125,6 @@ a { text-underline-offset: 0.25em; }
 .full > p, .full > ul { max-width: 70ch; margin-top: 0.75rem; }
 .full > ul { list-style: disc; padding-left: 1.25rem; }
 .row > .full { grid-column: 1 / -1; justify-self: start; text-align: left; }
-.fill span { opacity: clamp(0.45, calc(var(--p, 1) * var(--n) - var(--i)), 1); }
 .band { margin-top: var(--section); padding-block: 1.5rem; background: var(--block); color: var(--on-block); transform: rotate(-3deg) scale(1.02); }
 .band p { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.05; white-space: pre; width: max-content; }
 .band p:first-child { transform: translateX(calc(var(--p, 0) * -40%)); }
@@ -332,9 +331,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-event
 .person { position: relative; }
 .person img { filter: sepia(0.22) contrast(1.06); }
 .grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color; background: linear-gradient(90deg, #ff4d00 6%, rgb(255 90 0 / 0.55) 26%, transparent 44%, transparent 58%, rgb(255 150 40 / 0.55) 76%, #ffa033 94%); -webkit-mask: url(/hero-1.webp) center / contain no-repeat; mask: url(/hero-1.webp) center / contain no-repeat; }
-/* Unlit intro words stay readable (full-strength ink, half opacity). */
-.big.fill span { color: var(--fg); opacity: clamp(0.5, calc(var(--p, 1) * var(--n) - var(--i)), 1); }
-
 /* Immersive layer: pinned hero that comes apart, the next scene sliding over it, masked headings. */
 .lenis { scroll-behavior: auto !important; }
 .hero-track { position: relative; }
@@ -423,7 +419,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-event
 .offer { max-width: 55ch; border-top: 1px solid var(--line); padding-top: 1rem; }
 .offer p { margin: 0; }
 .offer p + p { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
-.pinned { height: 420svh; --a: clamp(0, calc(var(--p, 0) * 3.4), 1); --s: clamp(0, calc((var(--p, 0) - 0.68) * 3.2), 1); --fill: clamp(0, calc((var(--p, 0) - 0.2) * 2.4), 1); }
+.pinned { height: 220svh; --a: clamp(0, calc(var(--p, 0) * 2.2), 1); --s: clamp(0, calc((var(--p, 0) - 0.68) * 3.2), 1); }
 .pinned .pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .pinned .wordmark { transform: translateX(calc(var(--mx, 0) * -28px)); opacity: calc(1 - var(--a) * 1.15); }
 .pinned .name > .word:first-child { translate: calc(var(--a) * -40vw) 0; }
@@ -439,7 +435,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-event
 .pinned .rise-2 { --d: 0.34; }
 .pinned .rise-3 { --d: 0.48; }
 .pinned .scene .big { font-size: clamp(1.4rem, 4svh, 2.75rem); }
-.pinned .scene .big.fill span { opacity: clamp(0.5, calc(var(--fill) * var(--n) - var(--i)), 1); }
 @media (max-width: 64rem) {
   .pinned .scene { width: 100%; max-width: none; padding-top: 4.25rem; } /* clear of the theme button */
   .pinned .person-pos { opacity: calc(1 - var(--a) * 0.78); transform: translateX(calc(var(--a) * -50vw)) scale(calc(1 + var(--s) * 0.08)); }
